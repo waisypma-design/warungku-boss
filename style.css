@@ -1,0 +1,324 @@
+:root {
+  --bg-main:
+    linear-gradient(155deg, rgba(255, 251, 235, 0.78) 0%, rgba(254, 240, 138, 0.72) 50%, rgba(255, 255, 255, 0.82) 100%),
+    url('icon-512.png') center center / cover no-repeat fixed;
+  --bg-card: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(254, 249, 195, 0.82) 100%);
+  --bg-sidebar: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(254, 240, 138, 0.86) 100%);
+  --bg-input: rgba(255, 255, 255, 0.96);
+  --text-main: #1e1b18;
+  --text-muted: #57534e;
+  --border-color: rgba(234, 179, 8, 0.45);
+  --neon-accent: #b45309;
+  --card-shadow: 0 12px 26px -4px rgba(180, 83, 9, 0.22), 0 4px 10px -2px rgba(0, 0, 0, 0.08), inset 0 2px 1px rgba(255, 255, 255, 0.95);
+  --active-nav-bg: linear-gradient(135deg, #f59e0b 0%, #eab308 55%, #d97706 100%);
+  --active-nav-shadow: 0 6px 16px rgba(217, 119, 6, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.dark {
+  --bg-main:
+    radial-gradient(circle at 15% 10%, rgba(30, 27, 75, 0.86) 0%, rgba(9, 13, 22, 0.88) 52%, rgba(23, 15, 46, 0.88) 100%),
+    url('icon-512.png') center center / cover no-repeat fixed;
+  --bg-card: rgba(15, 23, 42, 0.78);
+  --bg-sidebar: rgba(15, 23, 42, 0.92);
+  --bg-input: rgba(15, 23, 42, 0.9);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: rgba(56, 189, 248, 0.3);
+  --neon-accent: #38bdf8;
+  --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 20px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --active-nav-bg: linear-gradient(135deg, #4f46e5, #06b6d4);
+  --active-nav-shadow: 0 4px 16px rgba(6, 182, 212, 0.38);
+}
+
+* { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+body {
+  margin: 0;
+  background: var(--bg-main) !important;
+  background-attachment: fixed !important;
+  color: var(--text-main);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.hidden { display: none !important; }
+
+/* TAMPILAN AWAL LOGIN: BACKGROUND GAMBAR WARUNGKU BOSS TRANSPARAN CERAH */
+.login-bg-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  position: relative;
+  background:
+    linear-gradient(160deg, rgba(255, 251, 235, 0.72) 0%, rgba(254, 240, 138, 0.64) 50%, rgba(255, 255, 255, 0.76) 100%),
+    url('icon-512.png') center center / cover no-repeat fixed !important;
+}
+
+.login-glass-card {
+  max-width: 415px;
+  width: 100%;
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.84) 0%, rgba(254, 249, 195, 0.78) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(245, 158, 11, 0.6);
+  box-shadow: 0 18px 40px rgba(180, 83, 9, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.95);
+  color: #1e1b18;
+  position: relative;
+  overflow: hidden;
+}
+
+/* BINGKAI / BATAS LOGO AWAL */
+.login-logo-frame {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 14px auto;
+  padding: 5px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #f59e0b, #fef08a, #d97706);
+  border: 2px solid #ffffff;
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.35), 0 0 0 4px rgba(245, 158, 11, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-logo-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  display: block;
+}
+
+.welcome-bossku-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+}
+
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  background: var(--bg-main) !important;
+  background-attachment: fixed !important;
+}
+
+/* OVERLAY MODAL CERAH TRANSPARAN DENGAN BACKGROUND ICON */
+.modal-overlay-glass {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background:
+    linear-gradient(160deg, rgba(255, 251, 235, 0.82), rgba(254, 240, 138, 0.78)),
+    url('icon-512.png') center center / cover no-repeat;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.dark .modal-overlay-glass {
+  background:
+    linear-gradient(160deg, rgba(9, 13, 22, 0.86), rgba(30, 27, 75, 0.86)),
+    url('icon-512.png') center center / cover no-repeat;
+}
+
+/* SIDEBAR KIRI (BISA DI-HIDE LEWAT TOMBOL GARIS 3) */
+.sidebar {
+  width: 255px; flex-shrink: 0;
+  background: var(--bg-sidebar);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-right: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  display: flex; flex-direction: column;
+  transition: margin-left 0.28s ease, transform 0.28s ease;
+  z-index: 40;
+}
+.sidebar.desktop-collapsed { margin-left: -255px; }
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed; inset: 0; z-index: 35;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+}
+.sidebar-backdrop.show { display: block; }
+
+.main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  height: 60px; padding: 0 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 25;
+}
+
+.hamburger-btn {
+  width: 38px; height: 38px; border-radius: 11px;
+  border: 1px solid var(--border-color);
+  background: var(--active-nav-bg);
+  color: #fff;
+  font-size: 18px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--active-nav-shadow);
+  transition: transform 0.1s ease;
+}
+.hamburger-btn:active { transform: scale(0.94); }
+
+.content-body { padding: 18px; max-width: 1400px; width: 100%; margin: 0 auto; flex: 1; }
+
+/* KOTAK MENU GLOSSY DENGAN BAYANGAN TEGAS */
+.card-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 18px; padding: 16px;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card-box::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 42%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0));
+  pointer-events: none;
+}
+.dark .card-box::before {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), rgba(56,189,248,0.6), transparent);
+}
+
+.form-input {
+  width: 100%; padding: 10px 12px; border-radius: 11px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-input);
+  color: var(--text-main); font-size: 13px; outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+.dark .form-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+/* GLOSSY NEON & GOLD BUTTONS */
+.btn-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 14px; border-radius: 11px; font-size: 12px; font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer; transition: transform 0.1s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  position: relative; overflow: hidden;
+}
+.btn-action::after {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 48%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0));
+  pointer-events: none;
+}
+.btn-action:hover { filter: brightness(1.06); }
+.btn-action:active { transform: scale(0.96); }
+
+.btn-indigo {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.36);
+}
+.btn-emerald {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.34);
+}
+.btn-rose {
+  background: linear-gradient(135deg, #e11d48, #ec4899);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.34);
+}
+.btn-amber {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.38);
+}
+.btn-slate {
+  background: linear-gradient(135deg, #1e293b, #334155);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.32);
+}
+
+/* ITEM MENU SIDEBAR DENGAN BAYANGAN */
+.nav-btn-desk {
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+  border-radius: 13px; border: 1px solid rgba(234, 179, 8, 0.25);
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 3px 8px rgba(180, 83, 9, 0.1);
+  color: var(--text-main); font-size: 13px; font-weight: 700;
+  cursor: pointer; text-align: left; transition: all 0.18s ease;
+}
+.dark .nav-btn-desk {
+  background: rgba(30, 41, 59, 0.65);
+  border-color: rgba(56, 189, 248, 0.18);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+.nav-btn-desk:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
+}
+.nav-btn-desk.active-tab {
+  background: var(--active-nav-bg);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: var(--active-nav-shadow);
+}
+
+.neon-badge {
+  background: linear-gradient(135deg, rgba(254, 240, 138, 0.78), rgba(253, 224, 71, 0.55));
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  color: #92400e;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.18);
+}
+.dark .neon-badge {
+  background: linear-gradient(135deg, rgba(79,70,229,0.18), rgba(6,182,212,0.22));
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+}
+
+/* RESPONSIF HP: SIDEBAR MUNCUL DARI KIRI & TERSEMBUNYI SAAT KLIK GARIS 3 */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    margin-left: 0 !important;
+    transform: translateX(-105%);
+  }
+  .sidebar.mobile-open { transform: translateX(0); }
+  .content-body { padding: 14px; }
+}
+
+@keyframes scanline { 0% { top: 8%; } 50% { top: 88%; } 100% { top: 8%; } }
+.scanner-laser { animation: scanline 2.2s infinite ease-in-out; }
+@media print {
+  body * { visibility: hidden; }
+  #receipt-print-area, #receipt-print-area * { visibility: visible; }
+  #receipt-print-area { position: fixed; left: 0; top: 0; width: 58mm; }
+}
