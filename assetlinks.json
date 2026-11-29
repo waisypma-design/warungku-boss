@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.waisypma_design.twa",
-        "sha256_cert_fingerprints": ["8C:08:81:C4:1A:A2:FA:F7:DD:11:55:CF:6B:A2:1C:50:1D:EC:08:37:CD:F1:76:89:75:BD:E1:F3:C6:82:19:5D"]
-      }
-    }]
