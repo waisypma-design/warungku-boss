@@ -3,882 +3,747 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#f59e0b">
-  <title>WARUNGKU BOSS — POS & Inventori</title>
+  <title>WARUNGKU BOSS — Aplikasi Toko, Stok & Kasir</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icon-512.png">
+  <meta name="theme-color" content="#f59e0b">
   <link rel="icon" type="image/png" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <!-- LOGIN SCREEN -->
-  <div id="login-screen" class="login-bg-hero">
-    <div class="login-glass-card">
-      <div style="text-align:center;margin-bottom:18px;">
-        <div class="login-logo-frame">
-          <img src="icon-512.png" alt="Logo WARUNGKU BOSS">
-        </div>
-        <div class="welcome-bossku-badge">✨ SELAMAT DATANG BOSSKU ✨</div>
-        <h1 id="login-store-title" style="font-size:22px;font-weight:800;margin:4px 0 0 0;letter-spacing:0.6px;color:#1e1b18;">WARUNGKU BOSS</h1>
-        <p style="font-size:12px;color:#57534e;margin-top:4px;font-weight:600;">Aplikasi Kasir POS, Stok & Analisa Laba Toko</p>
+  <div id="login-screen" class="login-overlay" style="overflow-y:auto;align-items:flex-start;padding:20px 14px;">
+    <div class="login-card" style="max-width:440px;width:100%;margin:0 auto;">
+      <div class="login-logo-box">
+        <img src="icon-512.png" alt="WARUNGKU BOSS">
       </div>
-
-      <div id="first-time-login-hint" style="padding:10px 12px;border-radius:12px;font-size:11px;margin-bottom:14px;line-height:1.5;background:rgba(254,240,138,0.82);border:1px solid rgba(217,119,6,0.45);color:#78350f;">
-        <b>👋 Pengguna Baru? Masuk dengan akun bawaan:</b><br>
-- Admin Penuh: User <code>admin</code> | Pass <code>123</code><br>
-- Kasir / Sales: User <code>sales</code> | Pass <code>123</code><br>
-        <span style="opacity:0.9;">(Setelah masuk, Anda langsung diarahkan ke menu Setting Login)</span>
+      <div class="neon-badge" style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:800;margin-bottom:8px;">
+        SILAKAN MASUK APLIKASI
       </div>
+      <h1 style="font-size:24px;font-weight:800;margin:0;color:var(--neon-accent);">WARUNGKU BOSS</h1>
+      <p style="font-size:12px;color:var(--text-muted);margin:4px 0 18px;">Aplikasi Kasir POS, Stok & Analisa Laba Toko</p>
 
-      <form onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:12px;">
-        <input type="text" id="login-username" required placeholder="Username (contoh: admin)" class="form-input" style="background:rgba(255,255,255,0.96);color:#1e1b18;">
-
-        <div style="position:relative;width:100%;">
-          <input type="password" id="login-password" required placeholder="Password (contoh: 123)" class="form-input" style="background:rgba(255,255,255,0.96);color:#1e1b18;padding-right:42px;">
-          <button type="button" id="toggle-login-pwd-btn" onclick="toggleLoginPasswordVisibility()" title="Lihat / Sembunyikan Password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:17px;padding:4px;line-height:1;color:#78350f;">👁️</button>
+      <form onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:12px;text-align:left;">
+        <div>
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Username</label>
+          <input type="text" id="login-username" required placeholder="Contoh: admin" class="form-input" autocomplete="username">
         </div>
-
-        <div id="login-error-msg" class="hidden" style="padding:8px;border-radius:8px;background:rgba(225,29,72,0.18);border:1px solid #f43f5e;color:#be123c;font-size:12px;font-weight:700;">Username / Password salah!</div>
-        <button type="submit" class="btn-action btn-amber" style="padding:12px;font-size:13px;">Masuk ke Aplikasi</button>
-        <button type="button" onclick="openTutorialModal()" class="btn-action btn-slate" style="padding:10px;font-size:12px;">📖 Lihat Tutorial Penggunaan</button>
-        <label class="btn-action btn-emerald" style="cursor:pointer;padding:10px;font-size:12px;text-align:center;">
-          📲 Punya File Data HP Lama? Muat di Sini
-          <input type="file" accept=".json,.wboss,application/json" onchange="importFullBackupFile(event)" style="display:none;">
-        </label>
+        <div>
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Password</label>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="password" id="login-password" required placeholder="Contoh: 123" class="form-input" style="padding-right:42px;" autocomplete="current-password">
+            <button type="button" id="toggle-login-pwd-btn" onclick="toggleLoginPasswordVisibility()" style="position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:16px;">👁️</button>
+          </div>
+        </div>
+        <div id="login-error-msg" class="hidden" style="color:#e11d48;font-size:12px;font-weight:700;text-align:center;">
+          Username atau Password salah!
+        </div>
+        <button type="submit" class="btn-action btn-amber" style="width:100%;padding:12px;font-size:14px;margin-top:4px;">
+          Masuk ke Aplikasi →
+        </button>
       </form>
+
+      <div id="first-time-login-hint" style="margin-top:14px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);font-size:11.5px;text-align:left;">
+        <b>💡 Akun Bawaan Instalasi Baru:</b><br>
+        • Admin / Owner: User <code>admin</code> | Pass <code>123</code><br>
+        • Kasir / Sales: User <code>sales</code> | Pass <code>123</code>
+      </div>
+
+      <!-- PANDUAN STEP-BY-STEP LANGSUNG DI LAYAR LOGIN -->
+      <div style="margin-top:14px;padding:12px;border-radius:14px;background:rgba(245,158,11,0.12);border:1px solid var(--border-color);text-align:left;">
+        <div style="font-size:13px;font-weight:800;color:var(--neon-accent);margin-bottom:8px;text-align:center;">
+          📖 Panduan Singkat Pemakaian WARUNGKU BOSS
+        </div>
+        <img src="tutorial-guide.png" alt="Panduan WARUNGKU BOSS" style="width:100%;max-height:280px;object-fit:contain;border-radius:10px;border:1px solid var(--border-color);background:#fff;margin-bottom:10px;">
+        <div style="font-size:11.5px;line-height:1.55;display:flex;flex-direction:column;gap:6px;">
+          <div><b>1. Login & Setting Toko:</b> Masuk pakai <code>admin</code> / <code>123</code>, lalu isi Nama Toko & ganti password di menu <b>🔐 Toko & Setting Login</b>.</div>
+          <div><b>2. Input Stok, Foto & Barcode:</b> Buka <b>📦 Data Stok & Diskon</b> → klik <b>+ Tambah Produk</b> atau <b>📷 Scan Input Stok</b> untuk mengisi barcode SKU, foto produk & satuan <b>CTN / BOX / PCS</b>.</div>
+          <div><b>3. Biaya & Saran Harga:</b> Catat gaji/listrik/sewa di <b>💰 Biaya & Saran Harga</b> agar sistem otomatis menghitung harga jual aman.</div>
+          <div><b>4. Kasir (Scan Barcode & Foto):</b> Di menu <b>🛒 ORDER</b>, klik <b>📷 Scan</b> lalu arahkan kamera ke <b>Barcode kemasan</b> (otomatis terbaca) atau klik <b>📸 Jepret Gambar</b> untuk mencocokkan <b>Foto Produk</b>.</div>
+          <div><b>5. Dashboard & Pindah Data:</b> Pantau grafik omzet, saran belanja & reset/pindah data ke HP baru lewat menu <b>🔐 Toko & Setting Login</b>.</div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- APP SHELL -->
-  <div id="app-shell" class="app-wrapper hidden">
+  <div id="app-shell" class="hidden" style="display:flex;min-height:100vh;">
     <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleSidebarMenu(false)"></div>
 
-    <!-- SIDEBAR MENU SAMPING KIRI -->
-    <aside id="app-sidebar" class="sidebar">
-      <div style="padding:16px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="icon-512.png" alt="Logo" style="width:38px;height:38px;border-radius:11px;object-fit:cover;border:1px solid rgba(245,158,11,0.5);">
-          <div>
-            <div id="sidebar-store-name" style="font-weight:800;font-size:15px;">WARUNGKU BOSS</div>
-            <div id="sidebar-user-fullname" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Admin</div>
-          </div>
+    <aside id="app-sidebar" class="sidebar-panel">
+      <div style="padding:16px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;gap:10px;">
+        <img src="icon-512.png" alt="Logo" style="width:40px;height:40px;border-radius:10px;">
+        <div style="min-width:0;flex:1;">
+          <div id="sidebar-store-name" style="font-weight:800;font-size:14px;color:var(--neon-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">WARUNGKU BOSS</div>
+          <div id="sidebar-user-fullname" style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Administrator</div>
         </div>
-        <button type="button" onclick="toggleSidebarMenu(false)" style="background:none;border:none;color:var(--text-main);font-size:18px;font-weight:800;cursor:pointer;padding:4px;">✕</button>
       </div>
-      <nav style="flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;">
-        <button onclick="switchTab('order')" id="desk-nav-order" class="nav-btn-desk active-tab">🛒 ORDER</button>
-        <button onclick="switchTab('pelanggan')" id="desk-nav-pelanggan" class="nav-btn-desk">👥 List Pelanggan & Kredit</button>
-        <button onclick="switchTab('stok')" id="desk-nav-stok" class="nav-btn-desk user-only-menu">📦 Data Stok & Diskon</button>
-        <button onclick="switchTab('expired')" id="desk-nav-expired" class="nav-btn-desk user-only-menu">⚠️ Barang Expired</button>
-        <button onclick="switchTab('biaya')" id="desk-nav-biaya" class="nav-btn-desk user-only-menu">💰 Biaya & Saran Harga</button>
-        <button onclick="switchTab('transaksi')" id="desk-nav-transaksi" class="nav-btn-desk user-only-menu">🔄 Barang Masuk / Keluar</button>
-        <button onclick="switchTab('closing')" id="desk-nav-closing" class="nav-btn-desk user-only-menu">📊 Closingan & Export</button>
-        <button onclick="switchTab('toko')" id="desk-nav-toko" class="nav-btn-desk user-only-menu">🔐 Toko & Setting Login</button>
-        <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="nav-btn-desk user-only-menu">✨ Dashboard & Saran Bisnis</button>
+
+      <nav style="padding:12px;display:flex;flex-direction:column;gap:6px;flex:1;overflow-y:auto;">
+        <button id="desk-nav-order" onclick="switchTab('order')" class="nav-btn-desk active-tab">🛒 ORDER / KASIR</button>
+        <button id="desk-nav-pelanggan" onclick="switchTab('pelanggan')" class="nav-btn-desk">👥 LIST PELANGGAN & KREDIT</button>
+        <button id="desk-nav-stok" onclick="switchTab('stok')" class="nav-btn-desk user-only-menu">📦 DATA STOK & DISKON</button>
+        <button id="desk-nav-expired" onclick="switchTab('expired')" class="nav-btn-desk user-only-menu">⚠️ BARANG EXPIRED</button>
+        <button id="desk-nav-mutasi" onclick="switchTab('mutasi')" class="nav-btn-desk user-only-menu">🔄 BARANG MASUK / KELUAR</button>
+        <button id="desk-nav-biaya" onclick="switchTab('biaya')" class="nav-btn-desk user-only-menu">💰 BIAYA & SARAN HARGA</button>
+        <button id="desk-nav-dashboard" onclick="switchTab('dashboard')" class="nav-btn-desk user-only-menu">✨ DASHBOARD & SARAN BISNIS</button>
+        <button id="desk-nav-toko" onclick="switchTab('toko')" class="nav-btn-desk user-only-menu">🔐 TOKO & SETTING LOGIN</button>
       </nav>
-      <div style="padding:12px;border-top:1px solid var(--border-color);display:flex;flex-direction:column;gap:7px;">
-        <button onclick="openTutorialModal()" class="btn-action btn-amber" style="width:100%;">📖 Panduan Pakai</button>
-        <div style="display:flex;gap:6px;">
-          <button onclick="toggleDarkMode()" id="btn-theme-toggle" class="btn-action btn-indigo" style="flex:1;">🌙 Neon Dark</button>
-          <button onclick="toggleSoundClick()" id="btn-sound-toggle" class="btn-action btn-emerald" style="flex:1;">🔊 Nada</button>
-        </div>
-        <button onclick="logoutUser()" class="btn-action btn-rose" style="width:100%;">Keluar</button>
+
+      <div style="padding:12px;border-top:1px solid var(--border-color);display:flex;flex-direction:column;gap:6px;">
+        <button type="button" onclick="openTutorialModal(0)" class="btn-action btn-slate" style="width:100%;font-size:12px;">📖 Panduan Pakai</button>
+        <button type="button" onclick="logoutUser()" class="btn-action btn-rose" style="width:100%;font-size:12px;">🚪 Keluar / Ganti Akun</button>
       </div>
     </aside>
 
-    <div class="main-area">
-      <header class="topbar">
+    <main style="flex:1;display:flex;flex-direction:column;min-width:0;">
+      <header class="top-header" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:10px;">
-          <button type="button" onclick="toggleSidebarMenu()" class="hamburger-btn" title="Buka / Tutup Menu">☰</button>
-          <h1 id="page-title" style="font-size:15px;font-weight:800;margin:0;">ORDER</h1>
+          <button type="button" onclick="toggleSidebarMenu()" class="hamburger-btn">☰</button>
+          <div>
+            <div id="page-title" style="font-weight:800;font-size:16px;color:var(--neon-accent);">ORDER</div>
+            <div id="header-store-badge" style="font-size:11px;color:var(--text-muted);">WARUNGKU BOSS</div>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <button onclick="toggleDarkMode()" class="btn-action btn-amber" style="padding:6px 10px;font-size:11px;">✨ Tema</button>
-          <span id="header-store-badge" class="neon-badge" style="font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;">WARUNGKU BOSS</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="btn-sound-toggle" onclick="toggleSoundClick()" class="btn-action btn-slate" style="padding:6px 10px;font-size:11px;">🔊 Nada</button>
+          <button type="button" id="btn-theme-toggle" onclick="toggleDarkMode()" class="btn-action btn-amber" style="padding:6px 10px;font-size:11px;">🌙 Neon Dark</button>
         </div>
       </header>
 
-      <main class="content-body">
-        <!-- GLOBAL ALERT BARANG EXPIRED / HAMPIR EXPIRED -->
-        <div id="global-expired-alert" class="card-box hidden" style="margin-bottom:14px;background:rgba(245,158,11,0.18);border:2px solid #d97706;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <div style="font-size:12px;line-height:1.5;color:#92400e;">
-            <strong style="font-size:13px;">⚠️ PERINGATAN BARANG EXPIRED / HAMPIR KADALUARSA!</strong><br>
-            <span id="global-expired-text">Ada produk yang mendekati atau melewati tanggal expired.</span>
+      <!-- GLOBAL BANNERS -->
+      <div id="setup-alert-banner" class="hidden" style="margin:12px 16px 0;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.18);border:1px solid #f59e0b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
+        <div><b>⚠️ Pengaturan Awal Toko & Akun Login:</b> Silakan ubah <b>Username & Password Login</b> serta isi <b>Nama Toko</b> di bawah ini, lalu klik <b>Simpan Akun Login</b>.</div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" onclick="openTutorialModal(0)" class="btn-action btn-amber" style="padding:6px 10px;font-size:11px;">📖 Tutorial</button>
+          <button type="button" onclick="markInitialSetupDone()" class="btn-action btn-emerald" style="padding:6px 10px;font-size:11px;">✓ Selesai & Masuk Kasir</button>
+        </div>
+      </div>
+
+      <div id="global-overdue-alert" class="hidden" onclick="jumpToOverdueCustomers()" style="cursor:pointer;margin:10px 16px 0;padding:10px 14px;border-radius:12px;background:rgba(225,29,72,0.15);border:1px solid #e11d48;font-size:12px;color:#be123c;font-weight:700;">
+        🚨 <b>JATUH TEMPO KREDIT:</b> <span id="global-overdue-text"></span> (Klik untuk lihat)
+      </div>
+
+      <div id="global-expired-alert" class="hidden" onclick="switchTab('expired')" style="cursor:pointer;margin:10px 16px 0;padding:10px 14px;border-radius:12px;background:rgba(245,158,11,0.18);border:1px solid #d97706;font-size:12px;color:#b45309;font-weight:700;">
+        ⏳ <b>PERINGATAN BARANG EXPIRED:</b> <span id="global-expired-text"></span> (Klik untuk cek)
+      </div>
+
+      <!-- TAB 1: ORDER / KASIR -->
+      <section id="tab-order" class="tab-content" style="padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;align-items:start;">
+        <div class="card-box">
+          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <input type="text" id="search-order-product" oninput="renderOrderCatalog()" placeholder="Cari nama produk / kode SKU..." class="form-input" style="flex:1;min-width:160px;">
+            <button type="button" onclick="openScannerModal('ORDER')" class="btn-action btn-amber">📷 Scan</button>
           </div>
-          <button type="button" onclick="switchTab('expired')" class="btn-action btn-amber" style="padding:8px 12px;font-size:11px;">Cek Barang Expired →</button>
+          <div id="order-catalog-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;"></div>
         </div>
 
-        <!-- GLOBAL ALERT PELANGGAN LEWAT JATUH TEMPO KREDIT -->
-        <div id="global-overdue-alert" class="card-box hidden" style="margin-bottom:14px;background:rgba(225,29,72,0.16);border:2px solid #e11d48;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <div style="font-size:12px;line-height:1.5;color:#be123c;">
-            <strong style="font-size:13px;">🚨 PERINGATAN KREDIT JATUH TEMPO!</strong><br>
-            <span id="global-overdue-text">Ada pelanggan yang melewati batas tempo kredit.</span>
-          </div>
-          <button type="button" onclick="jumpToOverdueCustomers()" class="btn-action btn-rose" style="padding:8px 12px;font-size:11px;">Lihat Daftar Jatuh Tempo →</button>
-        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card-box">
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:var(--neon-accent);">🧾 Faktur Pesanan</h3>
+            <input type="hidden" id="order-sales-name">
 
-        <!-- BANNER PENGINGAT SETUP AWAL -->
-        <div id="setup-alert-banner" class="card-box hidden" style="margin-bottom:16px;border-color:#f59e0b;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <div style="font-size:12px;line-height:1.5;">
-            <strong style="color:var(--neon-accent);font-size:13px;">⚠️ Pengaturan Awal Toko & Akun Login:</strong><br>
-            Silakan ubah <b>Username & Password Login</b> serta isi <b>Nama Toko</b> di bawah ini, lalu klik <b>Simpan Akun Login</b>.
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button onclick="openTutorialModal()" class="btn-action btn-amber">📖 Tutorial</button>
-            <button onclick="markInitialSetupDone()" class="btn-action btn-emerald">✓ Selesai & Masuk Kasir</button>
-          </div>
-        </div>
-
-        <!-- TAB 1: ORDER + PILIHAN PELANGGAN + FOTO KTP + TEMPO KREDIT + KOREKSI ORDER -->
-        <section id="tab-order" class="tab-content">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
-            <div style="grid-column:span 2;display:flex;flex-direction:column;gap:12px;">
-              <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span style="font-weight:800;font-size:14px;">Katalog Produk</span>
-                <div style="display:flex;gap:6px;flex:1;justify-content:flex-end;min-width:220px;">
-                  <input type="text" id="search-order-product" oninput="renderOrderCatalog()" placeholder="Cari produk / SKU..." class="form-input" style="max-width:210px;">
-                  <button type="button" onclick="openScannerModal('ORDER')" class="btn-action btn-amber">📷 Scan</button>
-                </div>
-              </div>
-              <div id="order-catalog-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;"></div>
-            </div>
-
-            <!-- FAKTUR PESANAN & DATA PELANGGAN -->
-            <div style="display:flex;flex-direction:column;gap:12px;height:fit-content;">
-              <div class="card-box">
-                <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-color);padding-bottom:8px;margin-bottom:10px;">
-                  <h3 style="font-weight:800;font-size:14px;margin:0;">Faktur Pesanan</h3>
-                  <button onclick="clearCart()" style="background:none;border:none;color:#e11d48;font-size:11px;font-weight:700;cursor:pointer;">Reset</button>
-                </div>
-
-                <!-- PILIHAN STATUS PELANGGAN SAAT ORDER -->
-                <div style="padding:10px;border-radius:12px;background:rgba(245,158,11,0.1);border:1px solid var(--border-color);margin-bottom:10px;display:flex;flex-direction:column;gap:8px;">
-                  <label style="font-size:11px;font-weight:800;color:var(--neon-accent);">👤 Status Pelanggan:</label>
-                  <select id="order-customer-mode" onchange="handleOrderCustomerModeChange()" class="form-input">
-                    <option value="GUEST">Pelanggan Tidak Mau Daftar (Umum)</option>
-                    <option value="EXISTING">Pelanggan Lama (Sudah Terdaftar)</option>
-                    <option value="NEW">+ Pelanggan Baru (Daftar Sekarang)</option>
-                  </select>
-
-                  <!-- MODE 1: TIDAK MAU DAFTAR (UMUM) -->
-                  <div id="cust-box-guest">
-                    <input type="text" id="order-guest-name" placeholder="Nama Pembeli / Catatan (Opsional)" class="form-input">
-                  </div>
-
-                  <!-- MODE 2: PELANGGAN LAMA -->
-                  <div id="cust-box-existing" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
-                    <select id="order-existing-customer-select" onchange="showSelectedCustomerInfo()" class="form-input"></select>
-                    <div id="selected-customer-badge-info" style="font-size:11px;color:var(--text-muted);padding:4px 6px;"></div>
-                  </div>
-
-                  <!-- MODE 3: PELANGGAN BARU (NAMA, NO HP, FOTO KTP & OTOMATIS ALAMAT) -->
-                  <div id="cust-box-new" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
-                    <div style="display:flex;gap:6px;align-items:center;">
-                      <label class="btn-action btn-amber" style="flex:1;cursor:pointer;font-size:11px;padding:8px;">
-                        🪪 Foto / Scan KTP (Otomatis Alamat)
-                        <input type="file" accept="image/*" capture="environment" onchange="handleKtpUpload(event, 'ORDER')" style="display:none;">
-                      </label>
-                    </div>
-                    <div id="order-ktp-preview-wrap" class="hidden" style="position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);background:#000;">
-                      <img id="order-ktp-preview-img" style="width:100%;max-height:110px;object-fit:cover;display:block;">
-                      <div id="order-ktp-ocr-status" style="font-size:10px;padding:4px 8px;background:rgba(0,0,0,0.75);color:#fde047;font-weight:700;">✅ Foto KTP tersimpan</div>
-                    </div>
-                    <input type="text" id="new-cust-name" placeholder="Nama Pelanggan *" class="form-input">
-                    <input type="tel" id="new-cust-phone" placeholder="Nomor HP / WhatsApp *" class="form-input">
-                    <textarea id="new-cust-address" rows="2" placeholder="Alamat Pelanggan (Otomatis dari KTP / Ketik Manual) *" class="form-input" style="resize:vertical;"></textarea>
-                  </div>
-
-                  <input type="text" id="order-sales-name" placeholder="Nama Sales / Kasir" class="form-input">
-                </div>
-
-                <div id="cart-items-list" style="display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto;"></div>
-
-                <div style="border-top:1px solid var(--border-color);padding-top:10px;margin-top:10px;font-size:12px;display:flex;flex-direction:column;gap:6px;">
-                  <div style="display:flex;justify-content:space-between;"><span>Subtotal Normal</span><span id="cart-subtotal-price">Rp 0</span></div>
-                  <div style="display:flex;justify-content:space-between;color:#d97706;"><span>Diskon Produk (Admin)</span><span id="cart-discount-amount">- Rp 0</span></div>
-                  <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;border-top:1px solid var(--border-color);padding-top:6px;">
-                    <span>TOTAL BAYAR</span><span id="cart-total-price" style="color:var(--neon-accent);">Rp 0</span>
-                  </div>
-
-                  <!-- METODE PEMBAYARAN: CASH ATAU KREDIT + TEMPO KREDIT -->
-                  <div style="padding:10px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid var(--border-color);display:flex;flex-direction:column;gap:7px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                      <label style="font-weight:800;">Metode Bayar:</label>
-                      <select id="order-payment-method" onchange="handlePaymentMethodChange()" class="form-input" style="width:auto;font-weight:800;padding:5px 10px;">
-                        <option value="CASH">💵 CASH (Tunai)</option>
-                        <option value="KREDIT">📝 KREDIT (Hutang)</option>
-                      </select>
-                    </div>
-
-                    <!-- PILIHAN TEMPO KREDIT -->
-                    <div id="credit-tempo-box" class="hidden" style="padding:8px;border-radius:10px;background:rgba(225,29,72,0.12);border:1px solid rgba(225,29,72,0.35);display:flex;flex-direction:column;gap:6px;">
-                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                        <label style="font-size:11px;font-weight:800;color:#be123c;">⏳ Tempo Kredit:</label>
-                        <select id="order-credit-tempo" onchange="updateCreditDueDatePreview()" class="form-input" style="width:auto;padding:4px 8px;font-size:11px;font-weight:700;">
-                          <option value="3">3 Hari</option>
-                          <option value="7" selected>7 Hari (1 Minggu)</option>
-                          <option value="14">14 Hari (2 Minggu)</option>
-                          <option value="30">30 Hari (1 Bulan)</option>
-                          <option value="CUSTOM">Pilih Tanggal Sendiri</option>
-                        </select>
-                      </div>
-                      <input type="date" id="order-credit-custom-date" onchange="updateCreditDueDatePreview()" class="form-input hidden" style="font-size:11px;padding:5px 8px;">
-                      <div style="font-size:11px;font-weight:700;color:#be123c;">
-                        📅 Jatuh Tempo: <span id="credit-due-date-text">-</span>
-                      </div>
-                    </div>
-
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
-                      <label id="paid-input-label" style="font-weight:800;">Uang Dibayar (Rp)</label>
-                      <button type="button" id="btn-exact-payment" onclick="setExactPayment()" class="btn-action btn-amber" style="padding:3px 9px;font-size:10px;">Uang Pas</button>
-                    </div>
-                    <input type="number" id="order-paid-input" min="0" placeholder="0" oninput="updatePaymentChange()" class="form-input" style="font-size:15px;font-weight:800;text-align:right;">
-                    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;padding-top:4px;border-top:1px dashed var(--border-color);">
-                      <span id="cart-change-label">Kembalian:</span>
-                      <span id="cart-change-amount" style="color:#059669;">Rp 0</span>
-                    </div>
-                  </div>
-
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-                    <button onclick="checkoutOrder(false)" class="btn-action btn-slate">Simpan Saja</button>
-                    <button onclick="checkoutOrder(true)" class="btn-action btn-amber">Simpan & Print</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- RIWAYAT & KOREKSI ORDER TERBARU -->
-              <div class="card-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <h4 style="margin:0;font-size:13px;font-weight:800;">🛠️ Koreksi / Batalkan Order</h4>
-                  <span style="font-size:10px;color:var(--text-muted);">Otomatis kembalikan stok</span>
-                </div>
-                <div id="order-correction-list" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 2: LIST PELANGGAN, STATUS LOYAL, ALERT JATUH TEMPO & HISTORI CASH / KREDIT -->
-        <section id="tab-pelanggan" class="tab-content hidden" style="display:flex;flex-direction:column;gap:14px;">
-          <div id="customer-tab-overdue-banner" class="card-box hidden" style="background:rgba(225,29,72,0.16);border:2px solid #e11d48;color:#be123c;font-size:12px;line-height:1.5;">
-            <strong style="font-size:13px;">🚨 DAFTAR PELANGGAN LEWAT JATUH TEMPO KREDIT:</strong>
-            <div id="customer-tab-overdue-list" style="margin-top:4px;font-weight:700;"></div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">Total Pelanggan</span>
-              <div id="cust-stat-total" style="font-size:20px;font-weight:800;color:var(--neon-accent);margin-top:4px;">0 Orang</div>
-            </div>
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">👑 Pelanggan Loyal</span>
-              <div id="cust-stat-loyal" style="font-size:20px;font-weight:800;color:#d97706;margin-top:4px;">0 Orang</div>
-            </div>
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">💵 Total Cash Masuk</span>
-              <div id="cust-stat-cash" style="font-size:20px;font-weight:800;color:#059669;margin-top:4px;">Rp 0</div>
-            </div>
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">📝 Piutang / Jatuh Tempo</span>
-              <div id="cust-stat-credit" style="font-size:20px;font-weight:800;color:#e11d48;margin-top:4px;">Rp 0</div>
-            </div>
-          </div>
-
-          <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;">
-              <input type="text" id="search-customer-list" oninput="renderCustomerSection()" placeholder="Cari nama / nomor HP / alamat..." class="form-input" style="max-width:240px;">
-              <select id="filter-customer-type" onchange="renderCustomerSection()" class="form-input" style="width:auto;">
-                <option value="ALL">Semua Pelanggan</option>
-                <option value="OVERDUE">🚨 Lewat Jatuh Tempo</option>
-                <option value="LOYAL">👑 Hanya Pelanggan Loyal</option>
-                <option value="CREDIT">📝 Masih Ada Kredit</option>
+            <div style="margin-bottom:10px;">
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:4px;">Jenis Pelanggan</label>
+              <select id="order-customer-mode" onchange="handleOrderCustomerModeChange()" class="form-input">
+                <option value="GUEST">Pelanggan Umum (Cash Langsung)</option>
+                <option value="EXISTING">Pelanggan Lama (Terdaftar / Kredit)</option>
+                <option value="NEW">+ Daftar Pelanggan Baru (KTP / Kredit)</option>
               </select>
             </div>
-            <button type="button" onclick="openAddCustomerModal()" class="btn-action btn-amber">+ Daftar Pelanggan Baru</button>
+
+            <div id="cust-box-guest" style="margin-bottom:10px;">
+              <input type="text" id="order-guest-name" placeholder="Nama pembeli (opsional)..." class="form-input">
+            </div>
+
+            <div id="cust-box-existing" class="hidden" style="margin-bottom:10px;">
+              <select id="order-existing-customer-select" onchange="showSelectedCustomerInfo()" class="form-input"></select>
+              <div id="selected-customer-badge-info" style="font-size:11px;margin-top:5px;"></div>
+            </div>
+
+            <div id="cust-box-new" class="hidden" style="margin-bottom:10px;padding:10px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid var(--border-color);display:flex;flex-direction:column;gap:8px;">
+              <input type="text" id="new-cust-name" placeholder="Nama Lengkap Pelanggan *" class="form-input">
+              <input type="tel" id="new-cust-phone" placeholder="Nomor HP / WhatsApp *" class="form-input">
+              <label class="btn-action btn-slate" style="font-size:11px;text-align:center;cursor:pointer;">
+                🪪 Foto / Upload KTP (Otomatis Isi Alamat)
+                <input type="file" accept="image/*" capture="environment" onchange="handleKtpUpload(event,'ORDER')" style="display:none;">
+              </label>
+              <div id="order-ktp-preview-wrap" class="hidden">
+                <img id="order-ktp-preview-img" style="width:100%;max-height:110px;object-fit:cover;border-radius:8px;">
+                <div id="order-ktp-ocr-status" style="font-size:11px;color:#059669;font-weight:700;margin-top:3px;"></div>
+              </div>
+              <textarea id="new-cust-address" rows="2" placeholder="Alamat Lengkap Pelanggan *" class="form-input"></textarea>
+            </div>
+
+            <div id="cart-items-list" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;margin-bottom:10px;"></div>
+
+            <div style="border-top:1px dashed var(--border-color);padding-top:8px;font-size:12px;display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><b id="cart-subtotal-price">Rp 0</b></div>
+              <div style="display:flex;justify-content:space-between;color:#e11d48;"><span>Diskon:</span><b id="cart-discount-amount">- Rp 0</b></div>
+              <div style="display:flex;justify-content:space-between;font-size:15px;color:var(--neon-accent);margin-top:2px;"><span>TOTAL BAYAR:</span><b id="cart-total-price">Rp 0</b></div>
+            </div>
+
+            <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Metode Bayar</label>
+                <select id="order-payment-method" onchange="handlePaymentMethodChange()" class="form-input">
+                  <option value="CASH">💵 CASH / TUNAI</option>
+                  <option value="KREDIT">💳 KREDIT / TEMPO</option>
+                </select>
+              </div>
+              <div>
+                <label id="paid-input-label" style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Uang Dibayar (Rp)</label>
+                <div style="display:flex;gap:4px;">
+                  <input type="number" id="order-paid-input" oninput="updatePaymentChange()" placeholder="0" class="form-input">
+                  <button type="button" id="btn-exact-payment" onclick="setExactPayment()" class="btn-action btn-slate" style="padding:6px 8px;font-size:10px;white-space:nowrap;">Uang Pas</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="credit-tempo-box" class="hidden" style="margin-top:8px;padding:8px;border-radius:9px;background:rgba(225,29,72,0.08);border:1px solid rgba(225,29,72,0.3);font-size:11px;">
+              <label style="font-weight:700;display:block;margin-bottom:4px;">Jatuh Tempo Kredit:</label>
+              <select id="order-credit-tempo" onchange="updateCreditDueDatePreview()" class="form-input">
+                <option value="7">7 Hari dari Sekarang</option>
+                <option value="14">14 Hari dari Sekarang</option>
+                <option value="30">30 Hari dari Sekarang</option>
+                <option value="CUSTOM">Pilih Tanggal Manual...</option>
+              </select>
+              <input type="date" id="order-credit-custom-date" onchange="updateCreditDueDatePreview()" class="form-input hidden" style="margin-top:5px;">
+              <div style="margin-top:4px;font-weight:700;color:#be123c;">Batas Pelunasan: <span id="credit-due-date-text">-</span></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(16,185,129,0.1);font-size:12px;">
+              <span id="cart-change-label" style="font-weight:700;">Kembalian:</span>
+              <b id="cart-change-amount" style="font-size:14px;color:#059669;">Rp 0</b>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:10px;">
+              <button type="button" onclick="checkoutOrder(false)" class="btn-action btn-emerald" style="padding:10px;font-size:12px;">💾 Simpan</button>
+              <button type="button" onclick="checkoutOrder(true)" class="btn-action btn-amber" style="padding:10px;font-size:12px;">🖨️ Simpan & Struk</button>
+              <button type="button" onclick="clearCart()" class="btn-action btn-rose" style="padding:10px;font-size:12px;">Reset</button>
+            </div>
           </div>
 
-          <div class="card-box" style="overflow-x:auto;padding:0;">
-            <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;">
+          <div class="card-box">
+            <div style="font-size:13px;font-weight:800;margin-bottom:8px;">🛠️ Koreksi / Batalkan Order Terakhir</div>
+            <div id="order-correction-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PELANGGAN & KREDIT -->
+      <section id="tab-pelanggan" class="tab-content hidden" style="padding:16px;">
+        <div id="customer-tab-overdue-banner" class="hidden" style="margin-bottom:12px;padding:12px;border-radius:12px;background:rgba(225,29,72,0.12);border:1px solid #e11d48;font-size:12px;">
+          <b style="color:#be123c;">🚨 Daftar Pelanggan Kredit Lewat / Jatuh Tempo Hari Ini:</b>
+          <div id="customer-tab-overdue-list" style="margin-top:4px;"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;">
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Total Pelanggan</div><div id="cust-stat-total" style="font-size:18px;font-weight:800;">0 Orang</div></div>
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Pelanggan Loyal</div><div id="cust-stat-loyal" style="font-size:18px;font-weight:800;color:#d97706;">0 Orang</div></div>
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Total Masuk Cash</div><div id="cust-stat-cash" style="font-size:18px;font-weight:800;color:#059669;">Rp 0</div></div>
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Piutang Kredit</div><div id="cust-stat-credit" style="font-size:18px;font-weight:800;color:#e11d48;">Rp 0</div></div>
+        </div>
+
+        <div class="card-box" style="margin-bottom:14px;">
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <input type="text" id="search-customer-list" oninput="renderCustomerSection()" placeholder="Cari nama / HP / alamat..." class="form-input" style="flex:1;min-width:160px;">
+            <select id="filter-customer-type" onchange="renderCustomerSection()" class="form-input" style="width:auto;">
+              <option value="ALL">Semua Pelanggan</option>
+              <option value="OVERDUE">🚨 Jatuh Tempo</option>
+              <option value="CREDIT">💳 Punya Kredit</option>
+              <option value="LOYAL">⭐ Loyal / VIP</option>
+            </select>
+            <button type="button" onclick="openAddCustomerModal()" class="btn-action btn-amber">+ Pelanggan Baru</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
               <thead>
-                <tr style="background:rgba(245,158,11,0.14);border-bottom:1px solid var(--border-color);color:var(--text-muted);">
-                  <th style="padding:10px 12px;">Nama, KTP & Loyalitas</th>
-                  <th style="padding:10px 12px;">No. HP & Alamat</th>
-                  <th style="padding:10px 12px;text-align:center;">Order</th>
-                  <th style="padding:10px 12px;text-align:right;">Belanja Cash</th>
-                  <th style="padding:10px 12px;text-align:right;">Sisa Kredit & Tempo</th>
-                  <th style="padding:10px 12px;text-align:right;">Aksi</th>
+                <tr style="border-bottom:2px solid var(--border-color);text-align:left;">
+                  <th style="padding:8px 12px;">Pelanggan</th>
+                  <th style="padding:8px 12px;">Kontak & Alamat</th>
+                  <th style="padding:8px 12px;text-align:center;">Order</th>
+                  <th style="padding:8px 12px;text-align:right;">Total Cash</th>
+                  <th style="padding:8px 12px;text-align:right;">Sisa Kredit</th>
+                  <th style="padding:8px 12px;text-align:right;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="customer-list-tbody"></tbody>
             </table>
           </div>
+        </div>
 
-          <div class="card-box" style="display:flex;flex-direction:column;gap:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <h3 style="margin:0;font-size:14px;font-weight:800;">📜 Histori Transaksi Cash & Kredit</h3>
-              <select id="filter-history-payment" onchange="renderCustomerPaymentHistory()" class="form-input" style="width:auto;">
-                <option value="ALL">Semua (Cash & Kredit)</option>
-                <option value="CASH">💵 Hanya Cash</option>
-                <option value="KREDIT">📝 Hanya Kredit</option>
-              </select>
-            </div>
-            <div id="customer-payment-history-list" style="display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto;"></div>
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;font-size:14px;font-weight:800;">📜 Riwayat Pembayaran Cash & Kredit</h3>
+            <select id="filter-history-payment" onchange="renderCustomerPaymentHistory()" class="form-input" style="width:auto;">
+              <option value="ALL">Semua Transaksi</option>
+              <option value="CASH">Cash & Pelunasan</option>
+              <option value="KREDIT">Kredit / Tempo</option>
+            </select>
           </div>
-        </section>
+          <div id="customer-payment-history-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </section>
 
-        <!-- TAB 3: DATA STOK, SETTING DISKON & TANGGAL EXPIRED -->
-        <section id="tab-stok" class="tab-content hidden" style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <input type="text" id="search-stok" oninput="renderStockTable()" placeholder="Cari produk..." class="form-input" style="max-width:260px;">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" onclick="openScannerModal('STOK')" class="btn-action btn-amber">📷 Scan Input Stok</button>
-              <button onclick="openAddProductModal()" class="btn-action btn-indigo">+ Tambah Produk</button>
-            </div>
+      <!-- TAB 3: DATA STOK & DISKON -->
+      <section id="tab-stok" class="tab-content hidden" style="padding:16px;">
+        <div class="card-box">
+          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <input type="text" id="search-stok" oninput="renderStockTable()" placeholder="Cari produk..." class="form-input" style="flex:1;min-width:160px;">
+            <button type="button" onclick="openScannerModal('STOK')" class="btn-action btn-amber">📷 Scan Input Stok</button>
+            <button type="button" onclick="openAddProductModal()" class="btn-action btn-emerald">+ Tambah Produk</button>
           </div>
-          <div class="card-box" style="overflow-x:auto;padding:0;">
-            <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;">
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
               <thead>
-                <tr style="background:rgba(245,158,11,0.14);border-bottom:1px solid var(--border-color);color:var(--text-muted);">
-                  <th style="padding:10px 12px;">Foto & Produk</th>
-                  <th style="padding:10px 12px;text-align:right;">Harga Beli</th>
-                  <th style="padding:10px 12px;text-align:right;">Harga Jual</th>
-                  <th style="padding:10px 12px;text-align:center;">Setting Discount (Admin)</th>
-                  <th style="padding:10px 12px;text-align:right;">Harga Netto</th>
-                  <th style="padding:10px 12px;text-align:center;">Tgl Expired</th>
-                  <th style="padding:10px 12px;text-align:center;">Stok (CTN/BOX/PCS)</th>
-                  <th style="padding:10px 12px;text-align:right;">Aksi / Koreksi</th>
+                <tr style="border-bottom:2px solid var(--border-color);text-align:left;">
+                  <th style="padding:8px 12px;">Produk</th>
+                  <th style="padding:8px 12px;text-align:right;">Harga Beli</th>
+                  <th style="padding:8px 12px;text-align:right;">Harga Jual</th>
+                  <th style="padding:8px 12px;text-align:center;">Setting Discount (Admin)</th>
+                  <th style="padding:8px 12px;text-align:right;">Harga Netto</th>
+                  <th style="padding:8px 12px;text-align:center;">Tgl Expired</th>
+                  <th style="padding:8px 12px;text-align:center;">Stok (CTN/BOX/PCS)</th>
+                  <th style="padding:8px 12px;text-align:right;">Aksi / Koreksi</th>
                 </tr>
               </thead>
               <tbody id="stock-table-body"></tbody>
             </table>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- TAB BARU: MENU BARANG EXPIRED / KADALUARSA -->
-        <section id="tab-expired" class="tab-content hidden" style="display:flex;flex-direction:column;gap:14px;">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">🚨 Sudah Expired (Stok Ada)</span>
-              <div id="exp-stat-expired" style="font-size:20px;font-weight:800;color:#e11d48;margin-top:4px;">0 Produk</div>
-            </div>
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">⏳ Hampir Expired (≤ 30 Hari)</span>
-              <div id="exp-stat-soon" style="font-size:20px;font-weight:800;color:#d97706;margin-top:4px;">0 Produk</div>
-            </div>
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">💸 Nilai Modal Berisiko</span>
-              <div id="exp-stat-loss" style="font-size:20px;font-weight:800;color:#be123c;margin-top:4px;">Rp 0</div>
-            </div>
+      <!-- TAB 4: BARANG EXPIRED -->
+      <section id="tab-expired" class="tab-content hidden" style="padding:16px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px;">
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Sudah Expired</div><div id="exp-stat-expired" style="font-size:18px;font-weight:800;color:#e11d48;">0 Produk</div></div>
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Hampir Exp (≤ 30 Hr)</div><div id="exp-stat-soon" style="font-size:18px;font-weight:800;color:#d97706;">0 Produk</div></div>
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Nilai Modal Berisiko</div><div id="exp-stat-loss" style="font-size:18px;font-weight:800;">Rp 0</div></div>
+        </div>
+        <div class="card-box">
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <input type="text" id="search-expired-list" oninput="renderExpiredSection()" placeholder="Cari produk..." class="form-input" style="flex:1;min-width:160px;">
+            <select id="filter-expired-status" onchange="renderExpiredSection()" class="form-input" style="width:auto;">
+              <option value="ALL">Semua Status</option>
+              <option value="EXPIRED">🚨 Sudah Expired</option>
+              <option value="SOON">⏳ Hampir Expired</option>
+              <option value="SAFE">✅ Masih Aman</option>
+            </select>
           </div>
-
-          <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;">
-              <input type="text" id="search-expired-list" oninput="renderExpiredSection()" placeholder="Cari produk / SKU..." class="form-input" style="max-width:240px;">
-              <select id="filter-expired-status" onchange="renderExpiredSection()" class="form-input" style="width:auto;font-weight:700;">
-                <option value="ALL">Semua Produk</option>
-                <option value="EXPIRED">🚨 Sudah Expired</option>
-                <option value="SOON">⏳ Hampir Expired (≤ 30 Hari)</option>
-                <option value="SAFE">✅ Masih Aman (> 30 Hari)</option>
-                <option value="NO_DATE">❓ Belum Diisi Tanggal Exp</option>
-              </select>
-            </div>
-            <span style="font-size:11px;color:var(--text-muted);font-weight:600;">Ubah tanggal langsung di tabel untuk update jadwal kadaluarsa</span>
-          </div>
-
-          <div class="card-box" style="overflow-x:auto;padding:0;">
-            <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;">
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
               <thead>
-                <tr style="background:rgba(245,158,11,0.14);border-bottom:1px solid var(--border-color);color:var(--text-muted);">
-                  <th style="padding:10px 12px;">Nama Produk & SKU</th>
-                  <th style="padding:10px 12px;">Tanggal Expired</th>
-                  <th style="padding:10px 12px;">Status & Sisa Hari</th>
-                  <th style="padding:10px 12px;text-align:center;">Sisa Stok</th>
-                  <th style="padding:10px 12px;text-align:right;">Nilai Modal</th>
-                  <th style="padding:10px 12px;text-align:right;">Tindakan Cepat</th>
+                <tr style="border-bottom:2px solid var(--border-color);text-align:left;">
+                  <th style="padding:8px 12px;">Produk</th>
+                  <th style="padding:8px 12px;">Tanggal Expired</th>
+                  <th style="padding:8px 12px;">Status</th>
+                  <th style="padding:8px 12px;text-align:center;">Sisa Stok</th>
+                  <th style="padding:8px 12px;text-align:right;">Nilai Modal</th>
+                  <th style="padding:8px 12px;text-align:right;">Tindakan</th>
                 </tr>
               </thead>
               <tbody id="expired-table-body"></tbody>
             </table>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- TAB 4: BIAYA OPERASIONAL OWNER & SARAN HARGA JUAL -->
-        <section id="tab-biaya" class="tab-content hidden" style="display:flex;flex-direction:column;gap:14px;">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
-            <div class="card-box" style="display:flex;flex-direction:column;gap:10px;">
-              <h3 style="margin:0;font-size:14px;font-weight:800;">Biaya Operasional Owner / Bulan</h3>
-              <form onsubmit="addOwnerExpense(event)" style="display:flex;flex-direction:column;gap:8px;">
-                <select id="exp-category" class="form-input">
-                  <option value="Gaji Karyawan">Gaji Karyawan</option>
-                  <option value="Listrik & Air">Listrik & Air</option>
-                  <option value="Sewa Gudang/Toko">Sewa Gudang/Toko</option>
-                  <option value="Operasional Lainnya">Operasional Lainnya</option>
-                </select>
-                <input type="text" id="exp-name" required placeholder="Keterangan (misal: Gaji 2 Admin / Listrik)" class="form-input">
-                <input type="number" id="exp-amount" required min="0" placeholder="Nominal Rp / Bulan" class="form-input">
-                <button type="submit" class="btn-action btn-amber">+ Tambah Biaya</button>
-              </form>
-              <div id="owner-expenses-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-              <div style="padding:10px;border-radius:10px;background:rgba(225,29,72,0.14);border:1px solid rgba(244,63,94,0.35);font-weight:800;display:flex;justify-content:space-between;">
-                <span>Total Biaya / Bulan:</span><span id="total-monthly-expense-text" style="color:#e11d48;">Rp 0</span>
-              </div>
-            </div>
-
-            <div class="card-box" style="display:flex;flex-direction:column;gap:10px;">
-              <h3 style="margin:0;font-size:14px;font-weight:800;color:var(--neon-accent);">Parameter Saran Harga Jual</h3>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <div>
-                  <label style="font-size:11px;font-weight:700;">Target Jual / Bulan (Ktn)</label>
-                  <input type="number" id="pricing-est-karton" value="200" min="1" oninput="savePricingSettings()" class="form-input">
-                </div>
-                <div>
-                  <label style="font-size:11px;font-weight:700;">Target Laba Bersih (%)</label>
-                  <input type="number" id="pricing-target-margin" value="15" min="0" step="0.5" oninput="savePricingSettings()" class="form-input">
-                </div>
-              </div>
-              <div class="neon-badge" style="padding:10px;border-radius:10px;font-size:12px;font-weight:700;">
-                Beban Biaya Owner per Karton: <span id="overhead-per-karton-text">Rp 0 / Ktn</span>
-              </div>
-              <button onclick="applyAllRecommendedPrices()" class="btn-action btn-emerald">Terapkan Semua Saran Harga ke Stok</button>
-            </div>
+      <!-- TAB 5: MUTASI BARANG -->
+      <section id="tab-mutasi" class="tab-content hidden" style="padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;font-size:15px;font-weight:800;">🔄 Input Barang Masuk / Keluar</h3>
+            <button type="button" onclick="openScannerModal('MUTASI')" class="btn-action btn-amber" style="padding:6px 10px;font-size:11px;">📷 Scan</button>
           </div>
-
-          <div class="card-box" style="overflow-x:auto;padding:0;">
-            <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;">
-              <thead>
-                <tr style="background:rgba(245,158,11,0.14);border-bottom:1px solid var(--border-color);color:var(--text-muted);">
-                  <th style="padding:10px 12px;">Produk</th>
-                  <th style="padding:10px 12px;text-align:right;">Harga Beli</th>
-                  <th style="padding:10px 12px;text-align:right;">+ Beban Biaya</th>
-                  <th style="padding:10px 12px;text-align:right;">Harga Jual Kini</th>
-                  <th style="padding:10px 12px;text-align:right;">Saran Harga Jual</th>
-                  <th style="padding:10px 12px;text-align:right;">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="recommended-pricing-tbody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- TAB 5: BARANG MASUK / KELUAR + SCAN KAMERA -->
-        <section id="tab-transaksi" class="tab-content hidden">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
-            <div class="card-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;">Mutasi Barang Masuk / Keluar</h3>
-                <button type="button" onclick="openScannerModal('MUTASI')" class="btn-action btn-amber">📷 Scan Barang</button>
-              </div>
-              <form onsubmit="submitStockMutation(event)" style="display:flex;flex-direction:column;gap:10px;">
-                <select id="mutation-type" class="form-input">
-                  <option value="IN">+ Barang Masuk</option>
-                  <option value="OUT">- Barang Keluar</option>
-                </select>
-                <select id="mutation-product-select" required class="form-input"></select>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <input type="number" id="mutation-qty" value="1" min="1" required class="form-input">
-                  <select id="mutation-unit" class="form-input">
-                    <option value="KARTON">Karton (CTN)</option><option value="BOX">Box</option><option value="PCS">Pcs</option>
-                  </select>
-                </div>
-                <input type="text" id="mutation-note" placeholder="Keterangan..." class="form-input">
-                <button type="submit" class="btn-action btn-emerald">Simpan Mutasi</button>
-              </form>
-            </div>
-            <div class="card-box">
-              <h3 style="margin-top:0;font-size:14px;font-weight:800;">Riwayat Transaksi</h3>
-              <div id="transaction-history-list" style="display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 6: CLOSINGAN -->
-        <section id="tab-closing" class="tab-content hidden">
-          <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            <div>
-              <h3 style="margin:0;font-size:14px;font-weight:800;">Laporan Closingan Harian</h3>
-              <p id="closing-summary-text" style="font-size:12px;color:var(--text-muted);margin:4px 0 0 0;">Omzet: Rp 0 | Laba: Rp 0</p>
-            </div>
-            <button onclick="exportClosingToExcel()" class="btn-action btn-emerald">Export Excel (.xls)</button>
-          </div>
-        </section>
-
-        <!-- TAB 7: PROFIL TOKO, SETTING AKUN LOGIN, PINDAH DATA & RESET DATA -->
-        <section id="tab-toko" class="tab-content hidden">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;">
-            <div class="card-box" style="display:flex;flex-direction:column;gap:12px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;color:var(--neon-accent);">🔐 Pengaturan Akun Login</h3>
-                <button type="button" onclick="resetAccountForm()" class="btn-action btn-slate" style="padding:4px 10px;font-size:11px;">+ Akun Baru</button>
-              </div>
-              <form onsubmit="saveUserAccount(event)" style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid var(--border-color);">
-                <input type="hidden" id="acc-edit-id">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <input type="text" id="acc-fullname" required placeholder="Nama Lengkap / Kasir" class="form-input">
-                  <select id="acc-role" class="form-input">
-                    <option value="USER">USER (Admin Penuh)</option>
-                    <option value="SALES">SALES (Order & Pelanggan)</option>
-                  </select>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <input type="text" id="acc-username" required placeholder="Username Login" class="form-input">
-                  <input type="text" id="acc-password" required placeholder="Password Login" class="form-input">
-                </div>
-                <button type="submit" id="btn-save-account" class="btn-action btn-amber">Simpan Akun Login</button>
-              </form>
-
-              <div style="font-size:11px;font-weight:700;color:var(--text-muted);">Daftar Akun Aktif (Klik Edit untuk Ubah Password):</div>
-              <div id="user-accounts-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-            </div>
-
-            <div class="card-box" style="height:fit-content;display:flex;flex-direction:column;gap:14px;">
-              <div>
-                <h3 style="margin-top:0;font-size:14px;font-weight:800;">🏪 Pengaturan Profil Toko</h3>
-                <form onsubmit="saveStoreProfile(event)" style="display:flex;flex-direction:column;gap:10px;">
-                  <input type="text" id="setting-store-name" placeholder="Nama Toko / Perusahaan" required class="form-input">
-                  <input type="text" id="setting-store-address" placeholder="Alamat Toko" class="form-input">
-                  <input type="text" id="setting-store-phone" placeholder="Telepon / WA" class="form-input">
-                  <button type="submit" class="btn-action btn-emerald">Simpan Profil Toko</button>
-                </form>
-              </div>
-
-              <!-- FITUR PINDAH / SHARE DATA KE HP BARU -->
-              <div style="border-top:1px solid var(--border-color);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;color:var(--neon-accent);">📲 Pindah / Share Data ke HP Baru</h3>
-                <p style="margin:0;font-size:11px;color:var(--text-muted);line-height:1.5;">
-                  Simpan seluruh data toko (stok, foto produk, pelanggan, KTP, piutang & akun login) menjadi 1 file backup, lalu kirim ke HP baru via <b>WhatsApp, Bluetooth, atau Quick Share</b>.
-                </p>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <button type="button" onclick="shareOrExportFullBackup()" class="btn-action btn-amber" style="padding:10px;font-size:12px;">
-                    📤 Share / Download Data
-                  </button>
-                  <label class="btn-action btn-indigo" style="cursor:pointer;padding:10px;font-size:12px;text-align:center;">
-                    📥 Muat Data dari HP Lama
-                    <input type="file" accept=".json,.wboss,application/json" onchange="importFullBackupFile(event)" style="display:none;">
-                  </label>
-                </div>
-                <div id="backup-status-info" style="font-size:11px;color:var(--text-muted);font-weight:600;"></div>
-              </div>
-
-              <!-- FITUR RESET DATA DI MENU PENGATURAN -->
-              <div style="border-top:1px solid rgba(225,29,72,0.35);padding-top:14px;display:flex;flex-direction:column;gap:8px;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;color:#e11d48;">⚠️ Reset Data Aplikasi</h3>
-                <p style="margin:0;font-size:11px;color:var(--text-muted);line-height:1.4;">
-                  Hapus data uji coba atau mulai pencatatan baru. Disarankan klik <b>Share / Download Data</b> dulu sebelum mereset.
-                </p>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <button type="button" onclick="resetAppDataScope('TRANSACTIONS')" class="btn-action btn-amber" style="padding:9px;font-size:11px;">
-                    🔄 Reset Order & Transaksi
-                  </button>
-                  <button type="button" onclick="resetAppDataScope('STOCK')" class="btn-action btn-slate" style="padding:9px;font-size:11px;">
-                    📦 Reset Data Stok Saja
-                  </button>
-                </div>
-                <button type="button" onclick="resetAppDataScope('ALL')" class="btn-action btn-rose" style="padding:10px;font-size:12px;width:100%;">
-                  🗑️ Reset Semua Data (Stok, Order & Pelanggan)
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 8: DASHBOARD + FILTER TANGGAL, BULAN, TAHUN, TREND & SARAN BISNIS OWNER -->
-        <section id="tab-dashboard" class="tab-content hidden" style="display:flex;flex-direction:column;gap:14px;">
-          <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <div>
-              <h3 style="margin:0;font-size:14px;font-weight:800;color:var(--neon-accent);">📅 Filter Periode & Trend Penjualan</h3>
-              <span id="dash-active-period-label" style="font-size:11px;color:var(--text-muted);font-weight:600;">Menampilkan data bulan ini</span>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <select id="dash-filter-mode" onchange="handleDashboardFilterModeChange()" class="form-input" style="width:auto;font-weight:700;">
-                <option value="DATE">Per Tanggal</option>
-                <option value="MONTH" selected>Per Bulan</option>
-                <option value="YEAR">Per Tahun</option>
-                <option value="ALL">Semua Waktu</option>
+          <form onsubmit="submitStockMutation(event)" style="display:flex;flex-direction:column;gap:10px;">
+            <select id="mutation-type" class="form-input">
+              <option value="IN">📥 BARANG MASUK (Tambah Stok)</option>
+              <option value="OUT">📤 BARANG KELUAR / RUSAK (Kurangi Stok)</option>
+            </select>
+            <select id="mutation-product-select" class="form-input"></select>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input type="number" id="mutation-qty" value="1" min="1" required class="form-input">
+              <select id="mutation-unit" class="form-input">
+                <option value="KARTON">CTN (Karton)</option>
+                <option value="BOX">BOX</option>
+                <option value="PCS">PCS</option>
               </select>
-              <input type="date" id="dash-filter-date" onchange="renderClosingDashboard()" class="form-input hidden" style="width:auto;">
-              <input type="month" id="dash-filter-month" onchange="renderClosingDashboard()" class="form-input" style="width:auto;">
-              <select id="dash-filter-year" onchange="renderClosingDashboard()" class="form-input hidden" style="width:auto;font-weight:700;"></select>
             </div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">Total Omzet</span>
-              <div id="stat-omzet" style="font-size:21px;font-weight:800;color:var(--neon-accent);margin-top:4px;">Rp 0</div>
-              <div id="stat-order-count" style="font-size:11px;color:var(--text-muted);margin-top:3px;">0 Transaksi</div>
-            </div>
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">Laba Produk</span>
-              <div id="stat-net-profit" style="font-size:21px;font-weight:800;color:#059669;margin-top:4px;">Rp 0</div>
-              <div id="stat-margin-pct" style="font-size:11px;color:#059669;margin-top:3px;">Margin: 0%</div>
-            </div>
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">Biaya Owner / Bln</span>
-              <div id="stat-owner-exp" style="font-size:21px;font-weight:800;color:#e11d48;margin-top:4px;">Rp 0</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Beban Operasional</div>
-            </div>
-            <div class="card-box">
-              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">Estimasi Laba Bersih</span>
-              <div id="stat-real-net" style="font-size:21px;font-weight:800;color:#2563eb;margin-top:4px;">Rp 0</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Laba Produk - Biaya</div>
-            </div>
-          </div>
-
-          <div class="card-box" style="display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <div>
-                <h3 id="dash-trend-title" style="margin:0;font-size:14px;font-weight:800;">📈 Grafik Trend Omzet & Laba</h3>
-                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">
-                  <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f59e0b;margin-right:4px;"></span>Omzet
-                  <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#10b981;margin:0 4px 0 12px;"></span>Laba Produk
-                </div>
-              </div>
-              <div id="dash-trend-peak-badge" class="neon-badge" style="padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;">Puncak: -</div>
-            </div>
-            <div id="dash-trend-chart-container" style="display:flex;align-items:flex-end;gap:8px;height:210px;padding:24px 8px 8px 8px;border-radius:12px;background:rgba(245,158,11,0.06);border:1px solid var(--border-color);overflow-x:auto;"></div>
-          </div>
-
-          <div class="card-box" style="display:flex;flex-direction:column;gap:10px;border-color:rgba(245,158,11,0.5);">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-              <h3 style="margin:0;font-size:14px;font-weight:800;color:var(--neon-accent);">💡 Analisa & Saran Bisnis untuk Pemilik (Owner)</h3>
-              <span class="neon-badge" style="padding:3px 9px;border-radius:8px;font-size:10px;font-weight:800;">Otomatis Real-Time</span>
-            </div>
-            <div id="owner-business-advice-list" style="display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:1.5;"></div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;">
-            <div class="card-box" style="display:flex;flex-direction:column;gap:10px;border-color:rgba(16,185,129,0.45);">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;color:#059669;">🛒 Saran Produk Wajib Dibelanjakan</h3>
-                <span id="restock-est-cost-badge" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(16,185,129,0.16);color:#059669;">Est. Modal: Rp 0</span>
-              </div>
-              <p style="margin:0;font-size:11px;color:var(--text-muted);">Berdasarkan kecepatan penjualan & sisa stok (target aman 14 hari):</p>
-              <div id="owner-restock-advice-list" style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;"></div>
-            </div>
-
-            <div class="card-box" style="display:flex;flex-direction:column;gap:10px;border-color:rgba(225,29,72,0.45);">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;color:#e11d48;">📉 Saran Barang yang Harus Dikurangi</h3>
-                <span style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(225,29,72,0.15);color:#e11d48;">Slow-Moving / Overstock</span>
-              </div>
-              <p style="margin:0;font-size:11px;color:var(--text-muted);">Produk perputaran lambat / stok menumpuk. Kurangi order baru atau buat promo:</p>
-              <div id="owner-reduce-advice-list" style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;"></div>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <!-- MODAL DAFTAR PELANGGAN BARU + FOTO KTP OTOMATIS ALAMAT -->
-  <div id="modal-add-customer" class="modal-overlay-glass hidden" style="z-index:65;">
-    <div class="card-box" style="max-width:430px;width:100%;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 style="margin:0;font-size:15px;font-weight:800;">👤 Daftar Pelanggan Baru</h3>
-        <button onclick="closeAddCustomerModal()" style="background:none;border:none;color:var(--text-main);font-size:16px;cursor:pointer;">✕</button>
-      </div>
-      <form onsubmit="saveManualCustomer(event)" style="display:flex;flex-direction:column;gap:10px;">
-        <label class="btn-action btn-amber" style="cursor:pointer;font-size:12px;padding:9px;">
-          🪪 Foto / Upload KTP (Otomatis Isi Alamat)
-          <input type="file" accept="image/*" capture="environment" onchange="handleKtpUpload(event, 'MODAL')" style="display:none;">
-        </label>
-        <div id="modal-ktp-preview-wrap" class="hidden" style="border-radius:10px;overflow:hidden;border:1px solid var(--border-color);background:#000;">
-          <img id="modal-ktp-preview-img" style="width:100%;max-height:130px;object-fit:cover;display:block;">
-          <div id="modal-ktp-ocr-status" style="font-size:11px;padding:5px 8px;background:rgba(0,0,0,0.75);color:#fde047;font-weight:700;">✅ Foto KTP tersimpan</div>
+            <input type="text" id="mutation-note" placeholder="Keterangan mutasi..." class="form-input">
+            <button type="submit" class="btn-action btn-emerald">Simpan Mutasi Stok</button>
+          </form>
         </div>
-        <input type="text" id="modal-cust-name" required placeholder="Nama Pelanggan *" class="form-input">
-        <input type="tel" id="modal-cust-phone" required placeholder="Nomor HP / WhatsApp *" class="form-input">
-        <textarea id="modal-cust-address" rows="2" required placeholder="Alamat Lengkap (Otomatis dari KTP / Ketik Manual) *" class="form-input" style="resize:vertical;"></textarea>
-        <button type="submit" class="btn-action btn-emerald" style="padding:11px;">Simpan Data Pelanggan</button>
-      </form>
-    </div>
-  </div>
+        <div class="card-box">
+          <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">📋 Riwayat Mutasi & Transaksi</h3>
+          <div id="transaction-history-list" style="max-height:360px;overflow-y:auto;"></div>
+        </div>
+      </section>
 
-  <!-- MODAL LIHAT FOTO KTP PELANGGAN -->
-  <div id="modal-view-ktp" class="modal-overlay-glass hidden" style="z-index:68;">
-    <div class="card-box" style="max-width:440px;width:100%;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="view-ktp-title" style="margin:0;font-size:14px;font-weight:800;">🪪 Foto KTP Pelanggan</h3>
-        <button onclick="document.getElementById('modal-view-ktp').classList.add('hidden')" style="background:none;border:none;color:var(--text-main);font-size:16px;cursor:pointer;">✕</button>
-      </div>
-      <img id="view-ktp-full-img" style="width:100%;border-radius:10px;border:1px solid var(--border-color);max-height:280px;object-fit:contain;background:#000;">
-      <div id="view-ktp-address-info" style="font-size:12px;color:var(--text-muted);"></div>
-    </div>
-  </div>
+      <!-- TAB 6: BIAYA & SARAN HARGA -->
+      <section id="tab-biaya" class="tab-content hidden" style="padding:16px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px;">
+          <div class="card-box">
+            <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;">➕ Catat Biaya Operasional Owner</h3>
+            <form onsubmit="addOwnerExpense(event)" style="display:flex;flex-direction:column;gap:8px;">
+              <select id="exp-category" class="form-input">
+                <option value="GAJI">Gaji Karyawan</option>
+                <option value="LISTRIK">Listrik / Air / Internet</option>
+                <option value="SEWA">Sewa Toko / Gudang</option>
+                <option value="LAINNYA">Biaya Operasional Lainnya</option>
+              </select>
+              <input type="text" id="exp-name" required placeholder="Nama biaya (misal: Gaji Kasir)" class="form-input">
+              <input type="number" id="exp-amount" required placeholder="Nominal per bulan (Rp)" class="form-input">
+              <button type="submit" class="btn-action btn-amber">Tambah Biaya</button>
+            </form>
+            <div id="owner-expenses-list" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
 
-  <!-- MODAL PELUNASAN KREDIT PELANGGAN -->
-  <div id="modal-pay-credit" class="modal-overlay-glass hidden" style="z-index:65;">
-    <div class="card-box" style="max-width:400px;width:100%;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 style="margin:0;font-size:15px;font-weight:800;">💳 Pembayaran / Pelunasan Kredit</h3>
-        <button onclick="closePayCreditModal()" style="background:none;border:none;color:var(--text-main);font-size:16px;cursor:pointer;">✕</button>
-      </div>
-      <div id="pay-credit-cust-info" class="neon-badge" style="padding:10px;border-radius:10px;font-size:12px;margin-bottom:10px;"></div>
-      <form onsubmit="submitCreditPayment(event)" style="display:flex;flex-direction:column;gap:10px;">
-        <input type="hidden" id="pay-credit-cust-id">
-        <input type="number" id="pay-credit-amount" required min="1" placeholder="Nominal Bayar Kredit (Rp)" class="form-input" style="font-size:15px;font-weight:800;">
-        <button type="submit" class="btn-action btn-emerald" style="padding:11px;">Catat Pembayaran Kredit</button>
-      </form>
-    </div>
-  </div>
+          <div class="card-box">
+            <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;">⚙️ Target Penjualan & Margin</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+              <div>Total Biaya Bulanan: <b id="total-monthly-expense-text" style="color:#e11d48;">Rp 0</b></div>
+              <div>Beban Biaya per Karton: <b id="overhead-per-karton-text" style="color:#d97706;">Rp 0 / Ktn</b></div>
+              <label>Estimasi Penjualan Karton / Bulan:</label>
+              <input type="number" id="pricing-est-karton" value="200" onchange="savePricingSettings()" class="form-input">
+              <label>Target Laba Bersih (%):</label>
+              <input type="number" id="pricing-target-margin" value="15" onchange="savePricingSettings()" class="form-input">
+              <button type="button" onclick="applyAllRecommendedPrices()" class="btn-action btn-emerald" style="margin-top:4px;">Terapkan Semua Saran Harga</button>
+            </div>
+          </div>
+        </div>
 
-  <!-- MODAL TUTORIAL PENGGUNAAN APLIKASI -->
-  <div id="modal-tutorial-guide" class="modal-overlay-glass hidden" style="z-index:70;">
-    <div class="card-box" style="max-width:480px;width:100%;padding:22px;display:flex;flex-direction:column;gap:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-color);padding-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="icon-512.png" alt="Logo" style="width:36px;height:36px;border-radius:10px;">
+        <div class="card-box" style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border-color);text-align:left;">
+                <th style="padding:8px 12px;">Produk</th>
+                <th style="padding:8px 12px;text-align:right;">Harga Beli</th>
+                <th style="padding:8px 12px;text-align:right;">Beban Biaya</th>
+                <th style="padding:8px 12px;text-align:right;">Harga Jual Saat Ini</th>
+                <th style="padding:8px 12px;text-align:right;">Saran Harga Jual</th>
+                <th style="padding:8px 12px;text-align:right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="recommended-pricing-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 7: DASHBOARD & SARAN BISNIS -->
+      <section id="tab-dashboard" class="tab-content hidden" style="padding:16px;">
+        <div class="card-box" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
-            <h3 style="margin:0;font-size:15px;font-weight:800;">📖 Panduan WARUNGKU BOSS</h3>
-            <span id="tutorial-step-badge" class="neon-badge" style="font-size:10px;padding:2px 8px;border-radius:6px;font-weight:700;">Langkah 1 dari 5</span>
+            <div id="dash-active-period-label" style="font-weight:800;font-size:14px;color:var(--neon-accent);">Filter Aktif: Bulan Ini</div>
+            <div id="closing-summary-text" style="font-size:11px;color:var(--text-muted);">Omzet: Rp 0 | Laba: Rp 0</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="dash-filter-mode" onchange="handleDashboardFilterModeChange()" class="form-input" style="width:auto;">
+              <option value="DATE">Per Tanggal</option>
+              <option value="MONTH" selected>Per Bulan</option>
+              <option value="YEAR">Per Tahun</option>
+              <option value="ALL">Semua Waktu</option>
+            </select>
+            <input type="date" id="dash-filter-date" onchange="renderClosingDashboard()" class="form-input hidden" style="width:auto;">
+            <input type="month" id="dash-filter-month" onchange="renderClosingDashboard()" class="form-input" style="width:auto;">
+            <select id="dash-filter-year" onchange="renderClosingDashboard()" class="form-input hidden" style="width:auto;"></select>
+            <button type="button" onclick="exportClosingToExcel()" class="btn-action btn-emerald">📥 Export Excel</button>
           </div>
         </div>
-        <button onclick="closeTutorialModal()" style="background:none;border:none;color:var(--text-main);font-size:18px;cursor:pointer;">✕</button>
-      </div>
-      <div id="tutorial-step-body" style="min-height:175px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:13px;line-height:1.6;"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-color);padding-top:12px;gap:8px;">
-        <button type="button" id="btn-tut-prev" onclick="changeTutorialStep(-1)" class="btn-action btn-slate">← Sebelumnya</button>
-        <button type="button" id="btn-tut-next" onclick="changeTutorialStep(1)" class="btn-action btn-amber">Lanjut →</button>
-      </div>
-    </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;">
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Omzet Penjualan</div><div id="stat-omzet" style="font-size:18px;font-weight:800;">Rp 0</div><div id="stat-order-count" style="font-size:10px;color:var(--text-muted);">0 Item</div></div>
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Laba Kotor Produk</div><div id="stat-net-profit" style="font-size:18px;font-weight:800;color:#059669;">Rp 0</div><div id="stat-margin-pct" style="font-size:10px;color:var(--text-muted);">Margin: 0%</div></div>
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Biaya Operasional</div><div id="stat-owner-exp" style="font-size:18px;font-weight:800;color:#d97706;">Rp 0</div></div>
+          <div class="card-box"><div style="font-size:11px;color:var(--text-muted);">Estimasi Laba Bersih</div><div id="stat-real-net" style="font-size:18px;font-weight:800;">Rp 0</div></div>
+        </div>
+
+        <div class="card-box" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+            <h3 id="dash-trend-title" style="margin:0;font-size:14px;font-weight:800;">📈 Trend Penjualan & Laba</h3>
+            <span id="dash-trend-peak-badge" class="neon-badge" style="padding:3px 9px;border-radius:999px;font-size:11px;">-</span>
+          </div>
+          <div id="dash-trend-chart-container" style="display:flex;align-items:flex-end;gap:6px;height:185px;overflow-x:auto;padding-top:16px;"></div>
+        </div>
+
+        <div class="card-box" style="margin-bottom:14px;">
+          <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;">💡 Analisa & Saran Bisnis Owner</h3>
+          <div id="owner-business-advice-list" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+          <div class="card-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:14px;font-weight:800;color:#059669;">🛒 Saran Belanja / Restock</h3>
+              <span id="restock-est-cost-badge" style="font-size:11px;font-weight:800;color:#059669;">Est. Modal: Rp 0</span>
+            </div>
+            <div id="owner-restock-advice-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+          <div class="card-box">
+            <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;color:#e11d48;">📉 Saran Kurangi / Cuci Gudang</h3>
+            <div id="owner-reduce-advice-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: TOKO & SETTING LOGIN -->
+      <section id="tab-toko" class="tab-content hidden" style="padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+        <div class="card-box">
+          <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">🏪 Profil Toko (Tampil di Struk)</h3>
+          <form onsubmit="saveStoreProfile(event)" style="display:flex;flex-direction:column;gap:10px;">
+            <input type="text" id="setting-store-name" required placeholder="Nama Toko" class="form-input">
+            <input type="text" id="setting-store-address" placeholder="Alamat Toko" class="form-input">
+            <input type="text" id="setting-store-phone" placeholder="Nomor HP / WhatsApp Toko" class="form-input">
+            <button type="submit" class="btn-action btn-amber">Simpan Profil Toko</button>
+          </form>
+
+          <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;">
+          <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;">📲 Pindah Data ke HP Baru / Backup</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" onclick="shareOrExportFullBackup()" class="btn-action btn-emerald">📤 Share / Download File Backup</button>
+            <label class="btn-action btn-slate" style="text-align:center;cursor:pointer;">
+              📥 Muat Data dari HP Lama (.json)
+              <input type="file" accept=".json,application/json" onchange="importFullBackupFile(event)" style="display:none;">
+            </label>
+            <div id="backup-status-info" style="font-size:11px;color:#059669;font-weight:700;"></div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;">
+          <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;color:#e11d48;">🗑️ Reset Data Aplikasi</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" onclick="resetAppDataScope('TRANSACTIONS')" class="btn-action btn-amber" style="font-size:11px;">Reset Transaksi</button>
+            <button type="button" onclick="resetAppDataScope('STOCK')" class="btn-action btn-rose" style="font-size:11px;">Reset Stok</button>
+            <button type="button" onclick="resetAppDataScope('ALL')" class="btn-action btn-rose" style="font-size:11px;">Reset Semua Data</button>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">🔐 Pengaturan Akun Login</h3>
+          <form onsubmit="saveUserAccount(event)" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+            <input type="hidden" id="acc-edit-id">
+            <input type="text" id="acc-fullname" required placeholder="Nama Lengkap Pengguna" class="form-input">
+            <select id="acc-role" class="form-input">
+              <option value="USER">USER (Admin / Owner - Akses Penuh)</option>
+              <option value="SALES">SALES (Kasir / Sales - Hanya Order & Pelanggan)</option>
+            </select>
+            <input type="text" id="acc-username" required placeholder="Username Login" class="form-input">
+            <input type="password" id="acc-password" required placeholder="Password Login" class="form-input">
+            <div style="display:flex;gap:6px;">
+              <button type="submit" id="btn-save-account" class="btn-action btn-emerald" style="flex:1;">Simpan Akun Login</button>
+              <button type="button" onclick="resetAccountForm()" class="btn-action btn-slate">Batal</button>
+            </div>
+          </form>
+          <div id="user-accounts-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- MODAL KAMERA SCANNER + PENCOCOKAN FOTO STOK OTOMATIS -->
-  <div id="modal-camera-scanner" class="modal-overlay-glass hidden">
-    <div class="card-box" style="max-width:440px;width:100%;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="scanner-modal-title" style="margin:0;font-size:14px;font-weight:800;">📷 Scan Kamera Produk</h3>
-        <button onclick="closeScannerModal()" style="background:none;border:none;color:var(--text-main);font-size:16px;cursor:pointer;">✕</button>
-      </div>
-      <div style="position:relative;width:100%;height:220px;background:#090d16;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-color);">
-        <video id="scanner-video" autoplay playsinline style="width:100%;height:100%;object-fit:cover;"></video>
-        <img id="scanner-preview-img" class="hidden" style="width:100%;height:100%;object-fit:cover;">
-        <div class="scanner-laser" style="position:absolute;left:10%;right:10%;height:2px;background:#f59e0b;box-shadow:0 0 12px #f59e0b;"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button type="button" onclick="captureScannerFrame()" class="btn-action btn-amber">📸 Jepret Gambar</button>
-        <label class="btn-action btn-slate" style="cursor:pointer;">
-          🖼️ Pilih Foto
-          <input type="file" accept="image/*" capture="environment" onchange="handleScannerFileUpload(event)" style="display:none;">
-        </label>
-      </div>
-
-      <!-- PREVIEW FOTO STOK YANG COCOK OTOMATIS -->
-      <div id="scanner-matched-stock-card" class="hidden" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.45);">
-        <img id="scanner-matched-stock-img" src="" alt="Foto Stok" style="width:54px;height:54px;border-radius:8px;object-fit:cover;border:1px solid var(--border-color);background:#fff;flex-shrink:0;">
-        <div style="font-size:11px;line-height:1.4;">
-          <div id="scanner-match-badge" style="font-weight:800;color:#059669;">✅ Cocok dengan Foto Stok</div>
-          <div id="scanner-match-name" style="font-weight:800;font-size:12px;">-</div>
-          <div id="scanner-match-stock" style="color:var(--text-muted);">-</div>
-        </div>
-      </div>
-
-      <div id="scanner-result-box" style="display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid var(--border-color);">
-        <label style="font-size:11px;font-weight:700;color:var(--text-muted);">Produk Terpilih (Otomatis Cocok Foto / Pilih Manual):</label>
-        <select id="scanner-matched-product" onchange="updateScannerMatchedPreview()" class="form-input"></select>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <input type="number" id="scanner-scan-qty" value="1" min="1" placeholder="Jumlah" class="form-input">
-          <select id="scanner-scan-unit" class="form-input">
-            <option value="PCS">Pcs</option><option value="BOX">Box</option><option value="KARTON">Karton (CTN)</option>
-          </select>
-        </div>
-        <button type="button" onclick="confirmScannerAction()" class="btn-action btn-emerald" style="padding:10px;">Gunakan Hasil Scan</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL TAMBAH / EDIT / KOREKSI PRODUK + SATUAN CTN/BOX/PCS + FOTO PRODUK -->
-  <div id="modal-add-product" class="modal-overlay-glass hidden" style="z-index:50;">
-    <div class="card-box" style="max-width:450px;width:100%;max-height:92vh;overflow-y:auto;">
+  <!-- MODAL: TAMBAH / EDIT PRODUK STOK -->
+  <div id="modal-add-product" class="login-overlay hidden" style="z-index:999;">
+    <div class="login-card" style="max-width:440px;width:100%;text-align:left;max-height:92vh;overflow-y:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 id="modal-product-title" style="margin:0;font-size:14px;font-weight:800;">Tambah / Edit Produk</h3>
-        <button onclick="closeAddProductModal()" style="background:none;border:none;color:var(--text-main);font-size:16px;cursor:pointer;">✕</button>
+        <h3 id="modal-product-title" style="margin:0;font-size:16px;font-weight:800;">Tambah Produk Baru</h3>
+        <button type="button" onclick="closeAddProductModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
       </div>
-      <form onsubmit="saveManualProduct(event)" style="display:flex;flex-direction:column;gap:8px;">
+      <form onsubmit="saveManualProduct(event)" style="display:flex;flex-direction:column;gap:9px;font-size:12px;">
         <input type="hidden" id="edit-product-id">
-
-        <!-- FOTO PRODUK + PREVIEW LANGSUNG -->
-        <div style="padding:10px;border-radius:12px;background:rgba(245,158,11,0.1);border:1px dashed #d97706;display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span style="font-size:11px;font-weight:800;color:var(--neon-accent);">📷 Foto Produk (Muncul Otomatis di Stok & Scan Order):</span>
-            <label class="btn-action btn-amber" style="cursor:pointer;padding:5px 10px;font-size:11px;">
-              📸 Ambil / Pilih Foto
+        <div>
+          <label style="font-weight:700;">Kode SKU / Nomor Barcode Kemasan</label>
+          <input type="text" id="manual-sku" required class="form-input">
+        </div>
+        <div>
+          <label style="font-weight:700;">Nama Produk</label>
+          <input type="text" id="manual-name" required placeholder="Contoh: Wafer Nabati Coklat" class="form-input">
+        </div>
+        <div>
+          <label style="font-weight:700;display:block;margin-bottom:4px;">📷 Foto Produk (Untuk Cocokkan Saat Scan)</label>
+          <div style="display:flex;gap:6px;">
+            <label class="btn-action btn-amber" style="flex:1;text-align:center;cursor:pointer;">
+              📸 Ambil / Pilih Foto Produk
               <input type="file" id="manual-product-photo-input" accept="image/*" capture="environment" onchange="handleProductPhotoUpload(event)" style="display:none;">
             </label>
+            <button type="button" onclick="clearProductPhotoPreview()" class="btn-action btn-slate">Hapus Foto</button>
           </div>
-          <div id="manual-product-photo-preview-wrap" class="hidden" style="display:flex;align-items:center;gap:10px;">
-            <img id="manual-product-photo-preview" src="" alt="Preview Foto Produk" style="width:76px;height:76px;border-radius:10px;object-fit:cover;border:2px solid #f59e0b;background:#fff;">
-            <div style="display:flex;flex-direction:column;gap:4px;">
-              <span style="font-size:11px;font-weight:700;color:#059669;">✅ Foto produk siap disimpan</span>
-              <button type="button" onclick="clearProductPhotoPreview()" class="btn-action btn-rose" style="padding:4px 8px;font-size:10px;width:fit-content;">Hapus Foto</button>
-            </div>
-          </div>
-        </div>
-
-        <input type="text" id="manual-sku" placeholder="Kode SKU" required class="form-input">
-        <input type="text" id="manual-name" placeholder="Nama Produk" required class="form-input">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div>
-            <label style="font-size:10px;font-weight:700;color:var(--text-muted);">Harga Beli / CTN (Rp)</label>
-            <input type="number" id="manual-buy-karton" placeholder="Harga Beli / Ktn" required class="form-input">
-          </div>
-          <div>
-            <label style="font-size:10px;font-weight:700;color:var(--text-muted);">Harga Jual / CTN (Rp)</label>
-            <input type="number" id="manual-sell-karton" placeholder="Harga Jual / Ktn" required class="form-input">
+          <div id="manual-product-photo-preview-wrap" class="hidden" style="margin-top:6px;text-align:center;">
+            <img id="manual-product-photo-preview" style="max-height:110px;border-radius:10px;border:1px solid var(--border-color);">
           </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <select id="manual-disc-type" class="form-input"><option value="PERCENT">Diskon (%)</option><option value="NOMINAL">Diskon (Rp)</option></select>
-          <input type="number" id="manual-disc-value" value="0" min="0" placeholder="Nilai Diskon" class="form-input">
-        </div>
-
-        <!-- KETERANGAN SATUAN ISI BARANG: CTN, BOX, PCS -->
-        <div style="padding:10px;border-radius:12px;background:rgba(245,158,11,0.1);border:1px solid var(--border-color);display:flex;flex-direction:column;gap:6px;">
-          <label style="font-size:11px;font-weight:800;color:var(--neon-accent);">📦 Keterangan Satuan Isi Barang (CTN / BOX / PCS):</label>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
-            <div>
-              <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">CTN (Stok Karton)</label>
-              <input type="number" id="manual-stock-karton" value="10" min="0" oninput="updateUnitConversionPreview()" class="form-input">
-            </div>
-            <div>
-              <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">BOX (Isi Box/Ctn)</label>
-              <input type="number" id="manual-box-per-karton" value="4" min="1" oninput="updateUnitConversionPreview()" class="form-input">
-            </div>
-            <div>
-              <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">PCS (Isi Pcs/Box)</label>
-              <input type="number" id="manual-pcs-per-box" value="12" min="1" oninput="updateUnitConversionPreview()" class="form-input">
-            </div>
+          <div>
+            <label style="font-weight:700;">Harga Beli / CTN (Rp)</label>
+            <input type="number" id="manual-buy-karton" required class="form-input">
           </div>
-          <div id="unit-conversion-summary" style="font-size:11px;font-weight:700;color:#92400e;">
-            1 CTN = 4 BOX • 1 BOX = 12 PCS • Total Stok: 480 PCS
+          <div>
+            <label style="font-weight:700;">Harga Jual / CTN (Rp)</label>
+            <input type="number" id="manual-sell-karton" required class="form-input">
           </div>
         </div>
-
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label style="font-weight:700;">Jenis Diskon</label>
+            <select id="manual-disc-type" class="form-input">
+              <option value="PERCENT">Persen (%)</option>
+              <option value="NOMINAL">Nominal (Rp)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:700;">Nilai Diskon</label>
+            <input type="number" id="manual-disc-value" value="0" class="form-input">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div>
+            <label style="font-weight:700;">Isi BOX / CTN</label>
+            <input type="number" id="manual-box-per-karton" value="4" min="1" oninput="updateUnitConversionPreview()" class="form-input">
+          </div>
+          <div>
+            <label style="font-weight:700;">Isi PCS / BOX</label>
+            <input type="number" id="manual-pcs-per-box" value="12" min="1" oninput="updateUnitConversionPreview()" class="form-input">
+          </div>
+          <div>
+            <label style="font-weight:700;">Stok Awal (CTN)</label>
+            <input type="number" id="manual-stock-karton" value="10" min="0" oninput="updateUnitConversionPreview()" class="form-input">
+          </div>
+        </div>
+        <div id="unit-conversion-summary" style="padding:7px 9px;border-radius:8px;background:rgba(245,158,11,0.12);font-weight:700;color:var(--neon-accent);"></div>
         <div>
-          <label style="font-size:11px;font-weight:700;color:var(--text-muted);">📅 Tanggal Expired / Kadaluarsa Produk:</label>
-          <input type="date" id="manual-exp-date" class="form-input" style="margin-top:3px;">
+          <label style="font-weight:700;">Tanggal Expired (Opsional)</label>
+          <input type="date" id="manual-exp-date" class="form-input">
         </div>
-        <button type="submit" class="btn-action btn-emerald" style="padding:10px;">Simpan Produk</button>
+        <button type="submit" class="btn-action btn-emerald" style="padding:11px;font-size:13px;margin-top:4px;">Simpan Produk ke Stok</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL STRUK PRINT -->
-  <div id="modal-receipt-preview" class="modal-overlay-glass hidden" style="z-index:50;">
-    <div class="card-box" style="max-width:320px;width:100%;">
-      <div id="receipt-print-area" style="font-family:monospace;font-size:11px;color:#000;background:#fff;padding:10px;border-radius:8px;">
-        <div style="text-align:center;font-weight:bold;" id="rec-store-name">WARUNGKU BOSS</div>
-        <hr>
-        <div id="rec-meta"></div>
-        <hr>
-        <div id="rec-items"></div>
-        <hr>
-        <div id="rec-totals"></div>
+  <!-- MODAL: CAMERA SCANNER 2-IN-1 (BARCODE & FOTO) -->
+  <div id="modal-camera-scanner" class="login-overlay hidden" style="z-index:999;">
+    <div class="login-card" style="max-width:420px;width:100%;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 id="scanner-modal-title" style="margin:0;font-size:15px;font-weight:800;">📷 Scan Barcode / Foto</h3>
+        <button type="button" onclick="closeScannerModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-        <button onclick="document.getElementById('modal-receipt-preview').classList.add('hidden')" class="btn-action btn-slate">Tutup</button>
-        <button onclick="window.print()" class="btn-action btn-amber">Print</button>
+      <p style="font-size:11px;color:var(--text-muted);margin:0 0 8px;">Arahkan kamera ke <b>Barcode kemasan</b> (otomatis terbaca) atau klik <b>Jepret Gambar</b> untuk mencocokkan <b>Foto Produk</b>.</p>
+
+      <video id="scanner-video" autoplay playsinline style="width:100%;max-height:210px;border-radius:10px;background:#000;object-fit:cover;"></video>
+      <img id="scanner-preview-img" class="hidden" style="width:100%;max-height:210px;border-radius:10px;object-fit:contain;background:#000;">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+        <button type="button" onclick="captureScannerFrame()" class="btn-action btn-amber">📸 Jepret Gambar</button>
+        <label class="btn-action btn-slate" style="text-align:center;cursor:pointer;">
+          🖼️ Pilih Foto
+          <input type="file" accept="image/*" onchange="handleScannerFileUpload(event)" style="display:none;">
+        </label>
+      </div>
+
+      <div id="scanner-matched-stock-card" class="hidden" style="margin-top:10px;padding:8px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid #10b981;display:flex;gap:8px;align-items:center;">
+        <img id="scanner-matched-stock-img" style="width:44px;height:44px;border-radius:8px;object-fit:cover;background:#fff;">
+        <div style="font-size:11px;min-width:0;">
+          <div id="scanner-match-badge" style="font-weight:800;color:#059669;"></div>
+          <div id="scanner-match-name" style="font-weight:700;"></div>
+          <div id="scanner-match-stock" style="color:var(--text-muted);"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+        <select id="scanner-matched-product" onchange="updateScannerMatchedPreview()" class="form-input"></select>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="number" id="scanner-scan-qty" value="1" min="1" class="form-input">
+          <select id="scanner-scan-unit" class="form-input">
+            <option value="PCS">PCS</option>
+            <option value="BOX">BOX</option>
+            <option value="KARTON">CTN (Karton)</option>
+          </select>
+        </div>
+        <button type="button" onclick="confirmScannerAction()" class="btn-action btn-emerald" style="padding:10px;">✓ Gunakan Hasil Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH PELANGGAN -->
+  <div id="modal-add-customer" class="login-overlay hidden" style="z-index:999;">
+    <div class="login-card" style="max-width:400px;width:100%;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15px;font-weight:800;">+ Tambah Pelanggan Baru</h3>
+        <button type="button" onclick="closeAddCustomerModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <form onsubmit="saveManualCustomer(event)" style="display:flex;flex-direction:column;gap:8px;">
+        <input type="text" id="modal-cust-name" required placeholder="Nama Pelanggan *" class="form-input">
+        <input type="tel" id="modal-cust-phone" required placeholder="Nomor HP / WA *" class="form-input">
+        <label class="btn-action btn-slate" style="font-size:11px;text-align:center;cursor:pointer;">
+          🪪 Foto / Upload KTP (Otomatis Baca Alamat)
+          <input type="file" accept="image/*" capture="environment" onchange="handleKtpUpload(event,'MODAL')" style="display:none;">
+        </label>
+        <div id="modal-ktp-preview-wrap" class="hidden">
+          <img id="modal-ktp-preview-img" style="width:100%;max-height:110px;object-fit:cover;border-radius:8px;">
+          <div id="modal-ktp-ocr-status" style="font-size:11px;color:#059669;font-weight:700;"></div>
+        </div>
+        <textarea id="modal-cust-address" rows="2" required placeholder="Alamat Lengkap *" class="form-input"></textarea>
+        <button type="submit" class="btn-action btn-emerald">Simpan Pelanggan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BAYAR KREDIT -->
+  <div id="modal-pay-credit" class="login-overlay hidden" style="z-index:999;">
+    <div class="login-card" style="max-width:380px;width:100%;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15px;font-weight:800;">💳 Pembayaran / Cicilan Kredit</h3>
+        <button type="button" onclick="closePayCreditModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <form onsubmit="submitCreditPayment(event)" style="display:flex;flex-direction:column;gap:10px;font-size:12px;">
+        <input type="hidden" id="pay-credit-cust-id">
+        <div id="pay-credit-cust-info"></div>
+        <input type="number" id="pay-credit-amount" required min="1" class="form-input">
+        <button type="submit" class="btn-action btn-emerald">Catat Pembayaran</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LIHAT KTP -->
+  <div id="modal-view-ktp" class="login-overlay hidden" style="z-index:999;">
+    <div class="login-card" style="max-width:400px;width:100%;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 id="view-ktp-title" style="margin:0;font-size:15px;font-weight:800;">🪪 Foto KTP</h3>
+        <button type="button" onclick="document.getElementById('modal-view-ktp').classList.add('hidden')" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <img id="view-ktp-full-img" style="width:100%;border-radius:10px;margin-bottom:8px;">
+      <div id="view-ktp-address-info" style="font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: STRUK BELANJA -->
+  <div id="modal-receipt-preview" class="login-overlay hidden" style="z-index:999;">
+    <div class="login-card" style="max-width:340px;width:100%;text-align:left;font-family:monospace;font-size:12px;">
+      <div style="text-align:center;font-weight:800;font-size:15px;" id="rec-store-name">WARUNGKU BOSS</div>
+      <hr>
+      <div id="rec-meta"></div>
+      <hr>
+      <div id="rec-items"></div>
+      <hr>
+      <div id="rec-totals"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button type="button" onclick="window.print()" class="btn-action btn-amber" style="flex:1;">🖨️ Cetak</button>
+        <button type="button" onclick="document.getElementById('modal-receipt-preview').classList.add('hidden')" class="btn-action btn-slate" style="flex:1;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TUTORIAL INTERAKTIF -->
+  <div id="modal-tutorial-guide" class="login-overlay hidden" style="z-index:999;">
+    <div class="login-card" style="max-width:440px;width:100%;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span id="tutorial-step-badge" class="neon-badge" style="padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;">Langkah 1 dari 5</span>
+        <button type="button" onclick="closeTutorialModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <img src="tutorial-guide.png" alt="Panduan WARUNGKU BOSS" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid var(--border-color);background:#fff;margin-bottom:10px;">
+      <div id="tutorial-step-body" style="font-size:12.5px;line-height:1.55;display:flex;flex-direction:column;gap:8px;"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
+        <button type="button" id="btn-tut-prev" onclick="changeTutorialStep(-1)" class="btn-action btn-slate">← Sebelumnya</button>
+        <button type="button" id="btn-tut-next" onclick="changeTutorialStep(1)" class="btn-action btn-amber">Lanjut →</button>
       </div>
     </div>
   </div>
