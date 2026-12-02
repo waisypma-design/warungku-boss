@@ -11,12 +11,49 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
-  <!-- LOGIN SCREEN -->
-  <div id="login-screen" class="login-overlay" style="overflow-y:auto;align-items:flex-start;padding:20px 14px;">
-    <div class="login-card" style="max-width:440px;width:100%;margin:0 auto;">
+  <!-- LAYAR 1: PANDUAN STEP-BY-STEP SEBELUM LOGIN -->
+  <div id="onboarding-screen" class="login-overlay" style="overflow-y:auto;align-items:flex-start;padding:20px 14px;">
+    <div class="login-card" style="max-width:440px;width:100%;margin:0 auto;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span id="onboard-step-badge" class="neon-badge" style="padding:4px 12px;border-radius:999px;font-size:11px;font-weight:800;">
+          Langkah 1 dari 5
+        </span>
+        <button type="button" onclick="finishOnboardingToLogin()" style="border:none;background:none;color:var(--text-muted);font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;">
+          Lewati ke Login →
+        </button>
+      </div>
+
+      <div style="text-align:center;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:18px;font-weight:800;color:var(--neon-accent);">📖 Panduan WARUNGKU BOSS</h2>
+        <p style="margin:2px 0 0;font-size:11.5px;color:var(--text-muted);">Baca langkah singkat berikut sebelum masuk ke pengaturan toko</p>
+      </div>
+
+      <img src="tutorial-guide.png" alt="Panduan WARUNGKU BOSS" style="width:100%;max-height:245px;object-fit:contain;border-radius:12px;border:1px solid var(--border-color);background:#fff;margin-bottom:12px;">
+
+      <!-- Progress Dots -->
+      <div id="onboard-dots" style="display:flex;justify-content:center;gap:6px;margin-bottom:12px;"></div>
+
+      <!-- Konten Step Dinamis -->
+      <div id="onboard-step-content" style="padding:12px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid var(--border-color);font-size:12.5px;line-height:1.6;min-height:130px;"></div>
+
+      <!-- Tombol Navigasi -->
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
+        <button type="button" id="btn-onboard-prev" onclick="changeOnboardingStep(-1)" class="btn-action btn-slate" style="flex:1;padding:11px;font-size:13px;">
+          ← Sebelumnya
+        </button>
+        <button type="button" id="btn-onboard-next" onclick="changeOnboardingStep(1)" class="btn-action btn-amber" style="flex:1.4;padding:11px;font-size:13px;">
+          Selanjutnya →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYAR 2: LOGIN SCREEN -->
+  <div id="login-screen" class="login-overlay hidden" style="overflow-y:auto;align-items:flex-start;padding:20px 14px;">
+    <div class="login-card" style="max-width:420px;width:100%;margin:0 auto;">
       <div class="login-logo-box">
         <img src="icon-512.png" alt="WARUNGKU BOSS">
       </div>
@@ -42,7 +79,7 @@
           Username atau Password salah!
         </div>
         <button type="submit" class="btn-action btn-amber" style="width:100%;padding:12px;font-size:14px;margin-top:4px;">
-          Masuk ke Aplikasi →
+          Masuk ke Setting & Kasir →
         </button>
       </form>
 
@@ -52,20 +89,9 @@
         • Kasir / Sales: User <code>sales</code> | Pass <code>123</code>
       </div>
 
-      <!-- PANDUAN STEP-BY-STEP LANGSUNG DI LAYAR LOGIN -->
-      <div style="margin-top:14px;padding:12px;border-radius:14px;background:rgba(245,158,11,0.12);border:1px solid var(--border-color);text-align:left;">
-        <div style="font-size:13px;font-weight:800;color:var(--neon-accent);margin-bottom:8px;text-align:center;">
-          📖 Panduan Singkat Pemakaian WARUNGKU BOSS
-        </div>
-        <img src="tutorial-guide.png" alt="Panduan WARUNGKU BOSS" style="width:100%;max-height:280px;object-fit:contain;border-radius:10px;border:1px solid var(--border-color);background:#fff;margin-bottom:10px;">
-        <div style="font-size:11.5px;line-height:1.55;display:flex;flex-direction:column;gap:6px;">
-          <div><b>1. Login & Setting Toko:</b> Masuk pakai <code>admin</code> / <code>123</code>, lalu isi Nama Toko & ganti password di menu <b>🔐 Toko & Setting Login</b>.</div>
-          <div><b>2. Input Stok, Foto & Barcode:</b> Buka <b>📦 Data Stok & Diskon</b> → klik <b>+ Tambah Produk</b> atau <b>📷 Scan Input Stok</b> untuk mengisi barcode SKU, foto produk & satuan <b>CTN / BOX / PCS</b>.</div>
-          <div><b>3. Biaya & Saran Harga:</b> Catat gaji/listrik/sewa di <b>💰 Biaya & Saran Harga</b> agar sistem otomatis menghitung harga jual aman.</div>
-          <div><b>4. Kasir (Scan Barcode & Foto):</b> Di menu <b>🛒 ORDER</b>, klik <b>📷 Scan</b> lalu arahkan kamera ke <b>Barcode kemasan</b> (otomatis terbaca) atau klik <b>📸 Jepret Gambar</b> untuk mencocokkan <b>Foto Produk</b>.</div>
-          <div><b>5. Dashboard & Pindah Data:</b> Pantau grafik omzet, saran belanja & reset/pindah data ke HP baru lewat menu <b>🔐 Toko & Setting Login</b>.</div>
-        </div>
-      </div>
+      <button type="button" onclick="backToOnboardingGuide()" class="btn-action btn-slate" style="width:100%;margin-top:10px;font-size:12px;">
+        📖 Lihat Ulang Panduan Step-by-Step
+      </button>
     </div>
   </div>
 
@@ -732,7 +758,7 @@
     </div>
   </div>
 
-  <!-- MODAL: TUTORIAL INTERAKTIF -->
+  <!-- MODAL: TUTORIAL INTERAKTIF DI DALAM APP -->
   <div id="modal-tutorial-guide" class="login-overlay hidden" style="z-index:999;">
     <div class="login-card" style="max-width:440px;width:100%;text-align:left;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -743,11 +769,11 @@
       <div id="tutorial-step-body" style="font-size:12.5px;line-height:1.55;display:flex;flex-direction:column;gap:8px;"></div>
       <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
         <button type="button" id="btn-tut-prev" onclick="changeTutorialStep(-1)" class="btn-action btn-slate">← Sebelumnya</button>
-        <button type="button" id="btn-tut-next" onclick="changeTutorialStep(1)" class="btn-action btn-amber">Lanjut →</button>
+        <button type="button" id="btn-tut-next" onclick="changeTutorialStep(1)" class="btn-action btn-amber">Selanjutnya →</button>
       </div>
     </div>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
