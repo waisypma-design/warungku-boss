@@ -1,11 +1,11 @@
-const CACHE_NAME = 'warungku-boss-v15';
+const CACHE_NAME = 'warungku-boss-v16';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
-  './icon-512.png'
+  './icon-512.png',
   './tutorial-guide.png'
 ];
 
