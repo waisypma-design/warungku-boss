@@ -18,6 +18,7 @@ let initialSetupDone = JSON.parse(localStorage.getItem('sp_initial_setup_done') 
 let cart = [];
 let scannerMode = 'ORDER';
 let scannerStream = null;
+let barcodeScanTimer = null;
 let capturedImageDataUrl = '';
 let productPhotoDataUrl = '';
 let orderKtpDataUrl = '';
@@ -47,31 +48,31 @@ const TUTORIAL_STEPS = [
   {
     title: '1. Pengaturan Profil Toko & Akun Login (Wajib Awal)',
     desc: `Saat baru menginstal aplikasi, Anda otomatis diarahkan ke menu <b>🔐 Toko & Setting Login</b>.<br><br>
-- Isi <b>Nama Toko, Alamat & No. WA</b> agar muncul di struk belanja.<br>
-- Ganti password bawaan <code>admin</code> / <code>123</code> atau buat akun <b>SALES</b> baru.`
+• Isi <b>Nama Toko, Alamat & No. WA</b> agar muncul di struk belanja.<br>
+• Ganti password bawaan <code>admin</code> / <code>123</code> atau buat akun <b>SALES</b> baru.`
   },
   {
-    title: '2. Input Data Stok, Satuan CTN/BOX/PCS & Foto Produk',
+    title: '2. Input Data Stok, Satuan CTN/BOX/PCS & Foto/Barcode',
     desc: `Buka menu <b>📦 Data Stok & Diskon</b> melalui tombol garis 3 (<b>☰</b>):<br><br>
-- Klik <b>+ Tambah Produk</b> atau <b>📷 Scan Input Stok</b>, ambil foto produk, lalu isi satuan <b>CTN / BOX / PCS</b>.<br>
-- Gunakan tombol <b>Koreksi</b> jika ada salah input stok atau harga.`
+• Klik <b>+ Tambah Produk</b> atau <b>📷 Scan Input Stok</b> untuk memindai barcode kemasan / mengambil foto produk, lalu isi satuan <b>CTN / BOX / PCS</b>.<br>
+• Gunakan tombol <b>Koreksi</b> jika ada salah input stok atau harga.`
   },
   {
     title: '3. Hitung Biaya Owner & Saran Harga Jual',
     desc: `Buka menu <b>💰 Biaya & Saran Harga</b> agar harga jual menutup biaya operasional:<br><br>
-- Catat biaya bulanan seperti <b>Gaji Karyawan, Listrik & Sewa Toko</b>.<br>
-- Sistem otomatis memberi <b>Saran Harga Jual</b> yang aman.`
+• Catat biaya bulanan seperti <b>Gaji Karyawan, Listrik & Sewa Toko</b>.<br>
+• Sistem otomatis memberi <b>Saran Harga Jual</b> yang aman.`
   },
   {
-    title: '4. Order Kasir, Scan Foto Otomatis & Koreksi Order',
+    title: '4. Order Kasir, Scan Barcode & Foto Otomatis',
     desc: `Di menu <b>🛒 ORDER</b>:<br><br>
-- Klik <b>📷 Scan</b> untuk memotret produk; sistem otomatis mencocokkan dengan foto di <b>Stok</b>.<br>
-- Gunakan panel <b>🛠️ Koreksi / Batalkan Order</b> untuk mengubah jumlah atau membatalkan transaksi.`
+• Klik <b>📷 Scan</b>: arahkan kamera ke <b>Barcode kemasan</b> (otomatis terbaca) atau klik <b>📸 Jepret Gambar</b> untuk mencocokkan <b>Foto Produk</b>.<br>
+• Gunakan panel <b>🛠️ Koreksi / Batalkan Order</b> untuk mengubah jumlah atau membatalkan transaksi.`
   },
   {
     title: '5. Dashboard Saran Bisnis & Pindah / Reset Data',
     desc: `• Buka <b>✨ Dashboard & Saran Bisnis</b> untuk saran belanja (CTN/BOX/PCS) & barang yang harus dikurangi.<br>
-- Buka <b>🔐 Toko & Setting Login</b> untuk <b>Share / Download Data</b> ke HP baru atau <b>Reset Data</b>.`
+• Buka <b>🔐 Toko & Setting Login</b> untuk <b>Share / Download Data</b> ke HP baru atau <b>Reset Data</b>.`
   }
 ];
 
@@ -432,7 +433,7 @@ function jumpToOverdueCustomers() {
   }
 }
 
-// --- KOMPRESI GAMBAR, FOTO PRODUK & PENCOCOKAN OTOMATIS SAAT SCAN ORDER ---
+// --- KOMPRESI GAMBAR, FOTO PRODUK & PENCOCOKAN OTOMATIS SAAT SCAN ---
 function compressImageFile(file, maxWidth = 480, quality = 0.75) {
   return new Promise(resolve => {
     const reader = new FileReader();
@@ -488,7 +489,7 @@ async function autoMatchProductByScanPhoto(scanDataUrl) {
 
   const productsWithPhoto = products.filter(p => p.photo);
   if (!productsWithPhoto.length) {
-    updateScannerMatchedPreview();
+    updateScannerMatchedPreview('⚠️ Belum ada foto produk tersimpan di Data Stok');
     return;
   }
 
@@ -505,7 +506,7 @@ async function autoMatchProductByScanPhoto(scanDataUrl) {
 
   if (bestMatch && bestMatch.prod) {
     selectEl.value = bestMatch.prod.id;
-    updateScannerMatchedPreview(`✅ Cocok Otomatis (${bestMatch.score}%) dengan Foto Stok`);
+    updateScannerMatchedPreview(`✅ Scan Foto Cocok (${bestMatch.score}%) dengan Stok`);
   } else {
     updateScannerMatchedPreview();
   }
@@ -522,7 +523,15 @@ function updateScannerMatchedPreview(customLabel) {
 
   const prod = products.find(p => p.id === pid);
   if (!prod) {
-    card.classList.add('hidden');
+    if (customLabel) {
+      card.classList.remove('hidden');
+      badgeEl.textContent = customLabel;
+      nameEl.textContent = 'Pilih produk secara manual atau buat baru';
+      stockEl.textContent = '-';
+      imgEl.src = 'icon-512.png';
+    } else {
+      card.classList.add('hidden');
+    }
     return;
   }
 
@@ -531,13 +540,8 @@ function updateScannerMatchedPreview(customLabel) {
   nameEl.textContent = `${prod.name} (${prod.sku})`;
   stockEl.textContent = `Stok: ${formatPcsToBreakdown(prod.stockPcs, prod.boxPerKarton, prod.pcsPerBox)} (${prod.stockPcs} Pcs)`;
 
-  if (prod.photo) {
-    imgEl.src = prod.photo;
-    imgEl.style.display = 'block';
-  } else {
-    imgEl.src = 'icon-512.png';
-    imgEl.style.display = 'block';
-  }
+  imgEl.src = prod.photo || 'icon-512.png';
+  imgEl.style.display = 'block';
 }
 
 async function handleProductPhotoUpload(event) {
@@ -1214,14 +1218,67 @@ function deleteUserAccount(id) {
   saveData(); renderUserAccounts();
 }
 
-// --- SCANNER + PENCOCOKAN FOTO STOK OTOMATIS ---
+// --- SCANNER 2-IN-1: AUTO BARCODE / QR CODE + PENCOCOKAN FOTO STOK ---
+async function startLiveBarcodeDetection(videoEl) {
+  if (barcodeScanTimer) {
+    clearInterval(barcodeScanTimer);
+    barcodeScanTimer = null;
+  }
+  if (!('BarcodeDetector' in window)) return;
+
+  try {
+    const detector = new window.BarcodeDetector({
+      formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code']
+    });
+    barcodeScanTimer = setInterval(async () => {
+      if (!scannerStream || videoEl.classList.contains('hidden') || videoEl.readyState < 2) return;
+      try {
+        const barcodes = await detector.detect(videoEl);
+        if (barcodes && barcodes.length > 0) {
+          const codeValue = String(barcodes[0].rawValue || '').trim();
+          if (codeValue) handleDetectedBarcode(codeValue);
+        }
+      } catch (e) {}
+    }, 450);
+  } catch (e) {}
+}
+
+function handleDetectedBarcode(codeValue) {
+  if (barcodeScanTimer) {
+    clearInterval(barcodeScanTimer);
+    barcodeScanTimer = null;
+  }
+  playClickTone(1050, 0.09);
+
+  const selectEl = document.getElementById('scanner-matched-product');
+  const matchedProd = products.find(
+    p => String(p.sku || '').trim().toLowerCase() === codeValue.toLowerCase()
+  );
+
+  if (matchedProd) {
+    selectEl.value = matchedProd.id;
+    updateScannerMatchedPreview(`✅ Scan Barcode Cocok: ${codeValue}`);
+  } else if (scannerMode === 'STOK') {
+    closeScannerModal();
+    openAddProductModal(capturedImageDataUrl || '');
+    document.getElementById('manual-sku').value = codeValue;
+    alert(`Barcode baru terbaca (${codeValue})! Silakan lengkapi nama, foto & harga produk.`);
+  } else {
+    updateScannerMatchedPreview(`⚠️ Barcode (${codeValue}) belum terdaftar di SKU Stok`);
+  }
+}
+
 async function openScannerModal(mode) {
   scannerMode = mode;
   capturedImageDataUrl = '';
-  const titles = { ORDER: '📷 Scan Produk untuk ORDER', STOK: '📷 Scan Foto / Produk Baru ke Stok', MUTASI: '📷 Scan Barang Masuk / Keluar' };
+  const titles = {
+    ORDER: '📷 Scan Barcode / Foto Produk (ORDER)',
+    STOK: '📷 Scan Barcode / Foto Produk Baru ke Stok',
+    MUTASI: '📷 Scan Barcode / Foto Barang Masuk-Keluar'
+  };
   document.getElementById('scanner-modal-title').textContent = titles[mode] || '📷 Scan Kamera';
   const selectEl = document.getElementById('scanner-matched-product');
-  const newOpt = mode === 'STOK' ? '<option value="__NEW__">+ Buat Produk Baru dari Foto Ini</option>' : '';
+  const newOpt = mode === 'STOK' ? '<option value="__NEW__">+ Buat Produk Baru dari Scan Ini</option>' : '';
   selectEl.innerHTML = newOpt + products.map(p => `<option value="${p.id}">${escapeHTML(p.sku)} - ${escapeHTML(p.name)} (Stok: ${p.stockPcs} Pcs)</option>`).join('');
 
   const video = document.getElementById('scanner-video');
@@ -1234,11 +1291,21 @@ async function openScannerModal(mode) {
   try {
     scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
     video.srcObject = scannerStream;
-  } catch (err) { video.classList.add('hidden'); }
+    startLiveBarcodeDetection(video);
+  } catch (err) {
+    video.classList.add('hidden');
+  }
 }
 
 function closeScannerModal() {
-  if (scannerStream) { scannerStream.getTracks().forEach(t => t.stop()); scannerStream = null; }
+  if (barcodeScanTimer) {
+    clearInterval(barcodeScanTimer);
+    barcodeScanTimer = null;
+  }
+  if (scannerStream) {
+    scannerStream.getTracks().forEach(t => t.stop());
+    scannerStream = null;
+  }
   document.getElementById('modal-camera-scanner').classList.add('hidden');
 }
 
@@ -1247,11 +1314,24 @@ async function captureScannerFrame() {
   const preview = document.getElementById('scanner-preview-img');
   if (!video.videoWidth) return alert('Kamera belum aktif. Gunakan tombol "Pilih Foto" jika memakai PC tanpa kamera.');
   const canvas = document.createElement('canvas');
-  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
   canvas.getContext('2d').drawImage(video, 0, 0);
   capturedImageDataUrl = canvas.toDataURL('image/jpeg', 0.75);
   preview.src = capturedImageDataUrl;
-  video.classList.add('hidden'); preview.classList.remove('hidden');
+  video.classList.add('hidden');
+  preview.classList.remove('hidden');
+
+  if ('BarcodeDetector' in window) {
+    try {
+      const detector = new window.BarcodeDetector();
+      const codes = await detector.detect(canvas);
+      if (codes && codes.length > 0 && codes[0].rawValue) {
+        return handleDetectedBarcode(String(codes[0].rawValue).trim());
+      }
+    } catch (e) {}
+  }
+
   if (scannerMode === 'ORDER' || scannerMode === 'MUTASI') {
     await autoMatchProductByScanPhoto(capturedImageDataUrl);
   }
@@ -1265,6 +1345,20 @@ async function handleScannerFileUpload(e) {
   preview.src = capturedImageDataUrl;
   document.getElementById('scanner-video').classList.add('hidden');
   preview.classList.remove('hidden');
+
+  if ('BarcodeDetector' in window) {
+    try {
+      const img = new Image();
+      img.src = capturedImageDataUrl;
+      await img.decode();
+      const detector = new window.BarcodeDetector();
+      const codes = await detector.detect(img);
+      if (codes && codes.length > 0 && codes[0].rawValue) {
+        return handleDetectedBarcode(String(codes[0].rawValue).trim());
+      }
+    } catch (e) {}
+  }
+
   if (scannerMode === 'ORDER' || scannerMode === 'MUTASI') {
     await autoMatchProductByScanPhoto(capturedImageDataUrl);
   }
@@ -1291,7 +1385,7 @@ function confirmScannerAction() {
     document.getElementById('mutation-product-select').value = pid;
     document.getElementById('mutation-qty').value = qty;
     document.getElementById('mutation-unit').value = unit;
-    document.getElementById('mutation-note').value = 'Input via Scan Kamera';
+    document.getElementById('mutation-note').value = 'Input via Scan Kamera / Barcode';
   }
   closeScannerModal();
 }
@@ -1672,7 +1766,7 @@ function renderStockTable() {
             ${thumbHtml}
             <div>
               <b>${escapeHTML(p.name)}</b><br>
-              <small style="color:var(--text-muted);">${escapeHTML(p.sku)}</small><br>
+              <small style="color:var(--text-muted);">SKU/Barcode: ${escapeHTML(p.sku)}</small><br>
               <small style="color:var(--neon-accent);font-weight:700;">1 CTN = ${p.boxPerKarton} BOX | 1 BOX = ${p.pcsPerBox} PCS</small>
             </div>
           </div>
