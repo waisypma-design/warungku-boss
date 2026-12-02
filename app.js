@@ -24,6 +24,7 @@ let productPhotoDataUrl = '';
 let orderKtpDataUrl = '';
 let modalKtpDataUrl = '';
 let tutorialStepIndex = 0;
+let onboardingStepIndex = 0;
 
 // --- FUNGSI PENGAMAN XSS & ENKRIPSI PASSWORD ---
 function escapeHTML(str) {
@@ -46,38 +47,92 @@ async function hashPassword(plainText) {
 
 const TUTORIAL_STEPS = [
   {
-    title: '1. Pengaturan Profil Toko & Akun Login (Wajib Awal)',
-    desc: `Saat baru menginstal aplikasi, Anda otomatis diarahkan ke menu <b>🔐 Toko & Setting Login</b>.<br><br>
-• Isi <b>Nama Toko, Alamat & No. WA</b> agar muncul di struk belanja.<br>
-• Ganti password bawaan <code>admin</code> / <code>123</code> atau buat akun <b>SALES</b> baru.`
+    title: '1. Login & Pengaturan Awal Toko',
+    desc: `Setelah panduan ini selesai, masuk menggunakan akun bawaan <code>admin</code> / <code>123</code>.<br><br>
+• Anda langsung masuk ke menu <b>🔐 Toko & Setting Login</b>.<br>
+• Isi <b>Nama Toko, Alamat & No. WA</b> agar muncul di struk belanja, lalu ganti username/password sesuai keinginan.`
   },
   {
-    title: '2. Input Data Stok, Satuan CTN/BOX/PCS & Foto/Barcode',
+    title: '2. Input Data Stok, Foto Produk & Barcode',
     desc: `Buka menu <b>📦 Data Stok & Diskon</b> melalui tombol garis 3 (<b>☰</b>):<br><br>
-• Klik <b>+ Tambah Produk</b> atau <b>📷 Scan Input Stok</b> untuk memindai barcode kemasan / mengambil foto produk, lalu isi satuan <b>CTN / BOX / PCS</b>.<br>
-• Gunakan tombol <b>Koreksi</b> jika ada salah input stok atau harga.`
+• Klik <b>+ Tambah Produk</b> atau <b>📷 Scan Input Stok</b> untuk memindai <b>Barcode kemasan</b> / mengambil <b>Foto Produk</b>.<br>
+• Atur satuan kemasan <b>CTN / BOX / PCS</b> secara otomatis.`
   },
   {
     title: '3. Hitung Biaya Owner & Saran Harga Jual',
-    desc: `Buka menu <b>💰 Biaya & Saran Harga</b> agar harga jual menutup biaya operasional:<br><br>
+    desc: `Buka menu <b>💰 Biaya & Saran Harga</b> agar harga jual menutup seluruh biaya operasional:<br><br>
 • Catat biaya bulanan seperti <b>Gaji Karyawan, Listrik & Sewa Toko</b>.<br>
-• Sistem otomatis memberi <b>Saran Harga Jual</b> yang aman.`
+• Sistem otomatis menghitung <b>Saran Harga Jual</b> yang aman dan menguntungkan.`
   },
   {
-    title: '4. Order Kasir, Scan Barcode & Foto Otomatis',
+    title: '4. Kasir: Scan Barcode & Foto Produk Otomatis',
     desc: `Di menu <b>🛒 ORDER</b>:<br><br>
-• Klik <b>📷 Scan</b>: arahkan kamera ke <b>Barcode kemasan</b> (otomatis terbaca) atau klik <b>📸 Jepret Gambar</b> untuk mencocokkan <b>Foto Produk</b>.<br>
-• Gunakan panel <b>🛠️ Koreksi / Batalkan Order</b> untuk mengubah jumlah atau membatalkan transaksi.`
+• Klik <b>📷 Scan</b>: arahkan kamera ke <b>Barcode kemasan</b> (otomatis terbaca) atau klik <b>📸 Jepret Gambar</b> untuk mencocokkan <b>Foto Produk</b> di stok.<br>
+• Mendukung pembayaran <b>CASH</b> maupun <b>KREDIT / TEMPO</b> dengan pengingat jatuh tempo.`
   },
   {
-    title: '5. Dashboard Saran Bisnis & Pindah / Reset Data',
-    desc: `• Buka <b>✨ Dashboard & Saran Bisnis</b> untuk saran belanja (CTN/BOX/PCS) & barang yang harus dikurangi.<br>
-• Buka <b>🔐 Toko & Setting Login</b> untuk <b>Share / Download Data</b> ke HP baru atau <b>Reset Data</b>.`
+    title: '5. Dashboard Analisa & Pindah Data HP',
+    desc: `• Buka <b>✨ Dashboard & Saran Bisnis</b> untuk melihat grafik omzet, saran belanja (CTN/BOX/PCS) & produk slow-moving.<br>
+• Gunakan menu <b>🔐 Toko & Setting Login</b> untuk <b>Backup / Pindah Data</b> ke HP baru.`
   }
 ];
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// --- ALUR ONBOARDING STEP-BY-STEP SEBELUM LOGIN ---
+function renderOnboardingStep() {
+  const step = TUTORIAL_STEPS[onboardingStepIndex];
+  const badgeEl = document.getElementById('onboard-step-badge');
+  const contentEl = document.getElementById('onboard-step-content');
+  const dotsEl = document.getElementById('onboard-dots');
+  const prevBtn = document.getElementById('btn-onboard-prev');
+  const nextBtn = document.getElementById('btn-onboard-next');
+  if (!step || !contentEl) return;
+
+  badgeEl.textContent = `Langkah ${onboardingStepIndex + 1} dari ${TUTORIAL_STEPS.length}`;
+  contentEl.innerHTML = `<div style="font-size:15px;font-weight:800;color:var(--neon-accent);margin-bottom:6px;">${step.title}</div><div>${step.desc}</div>`;
+
+  if (dotsEl) {
+    dotsEl.innerHTML = TUTORIAL_STEPS.map((_, idx) => `
+      <span style="width:${idx === onboardingStepIndex ? '22px' : '8px'};height:8px;border-radius:999px;background:${idx === onboardingStepIndex ? 'var(--neon-accent)' : 'rgba(148,163,184,0.45)'};transition:all 0.25s;"></span>
+    `).join('');
+  }
+
+  prevBtn.style.visibility = onboardingStepIndex === 0 ? 'hidden' : 'visible';
+  if (onboardingStepIndex === TUTORIAL_STEPS.length - 1) {
+    nextBtn.textContent = 'Mulai Setting & Login →';
+    nextBtn.classList.remove('btn-amber');
+    nextBtn.classList.add('btn-emerald');
+  } else {
+    nextBtn.textContent = 'Selanjutnya →';
+    nextBtn.classList.remove('btn-emerald');
+    nextBtn.classList.add('btn-amber');
+  }
+}
+
+function changeOnboardingStep(delta) {
+  const next = onboardingStepIndex + delta;
+  if (next < 0) return;
+  if (next >= TUTORIAL_STEPS.length) {
+    finishOnboardingToLogin();
+    return;
+  }
+  onboardingStepIndex = next;
+  renderOnboardingStep();
+}
+
+function finishOnboardingToLogin() {
+  document.getElementById('onboarding-screen')?.classList.add('hidden');
+  document.getElementById('login-screen')?.classList.remove('hidden');
+}
+
+function backToOnboardingGuide() {
+  onboardingStepIndex = 0;
+  renderOnboardingStep();
+  document.getElementById('login-screen')?.classList.add('hidden');
+  document.getElementById('onboarding-screen')?.classList.remove('hidden');
 }
 
 function toggleLoginPasswordVisibility() {
@@ -988,7 +1043,7 @@ function renderCustomerPaymentHistory() {
   }).join('') || '<p style="font-size:12px;color:var(--text-muted);text-align:center;">Belum ada riwayat transaksi Cash maupun Kredit.</p>';
 }
 
-// --- TUTORIAL & SETUP ---
+// --- TUTORIAL MODAL DI DALAM APP ---
 function openTutorialModal(startStep = 0) {
   if (window.innerWidth <= 900) toggleSidebarMenu(false);
   tutorialStepIndex = startStep;
@@ -1012,7 +1067,7 @@ function renderTutorialStep() {
   document.getElementById('tutorial-step-badge').textContent = `Langkah ${tutorialStepIndex + 1} dari ${TUTORIAL_STEPS.length}`;
   document.getElementById('tutorial-step-body').innerHTML = `<div style="font-size:15px;font-weight:800;color:var(--neon-accent);">${step.title}</div><div style="color:var(--text-main);">${step.desc}</div>`;
   document.getElementById('btn-tut-prev').style.visibility = tutorialStepIndex === 0 ? 'hidden' : 'visible';
-  document.getElementById('btn-tut-next').textContent = tutorialStepIndex === TUTORIAL_STEPS.length - 1 ? 'Masuk Setting Login →' : 'Lanjut →';
+  document.getElementById('btn-tut-next').textContent = tutorialStepIndex === TUTORIAL_STEPS.length - 1 ? 'Masuk Setting Login →' : 'Selanjutnya →';
 }
 
 function goToInitialLoginSetting() {
@@ -1094,15 +1149,28 @@ function initApp() {
   updateThemeButtonUI();
   updateSoundButtonUI();
   initDashboardFilterInputs();
-  document.getElementById('modal-tutorial-guide').classList.add('hidden');
+  document.getElementById('modal-tutorial-guide')?.classList.add('hidden');
 
   if (initialSetupDone) {
     const hint = document.getElementById('first-time-login-hint');
     if (hint) hint.classList.add('hidden');
   }
 
-  if (!currentUser) return;
-  document.getElementById('login-screen').classList.add('hidden');
+  if (!currentUser) {
+    if (!initialSetupDone) {
+      onboardingStepIndex = 0;
+      renderOnboardingStep();
+      document.getElementById('onboarding-screen')?.classList.remove('hidden');
+      document.getElementById('login-screen')?.classList.add('hidden');
+    } else {
+      document.getElementById('onboarding-screen')?.classList.add('hidden');
+      document.getElementById('login-screen')?.classList.remove('hidden');
+    }
+    return;
+  }
+
+  document.getElementById('onboarding-screen')?.classList.add('hidden');
+  document.getElementById('login-screen')?.classList.add('hidden');
   document.getElementById('app-shell').classList.remove('hidden');
   document.getElementById('sidebar-user-fullname').textContent = `${currentUser.fullName} (${currentUser.role})`;
   document.getElementById('order-sales-name').value = currentUser.fullName;
@@ -1642,7 +1710,7 @@ function checkoutOrder(print) {
   refreshAll();
 }
 
-// --- KOREKSI / PEMBATALAN ORDER (STOK & PIUTANG OTOMATIS DIKEMBALIKAN) ---
+// --- KOREKSI / PEMBATALAN ORDER ---
 function renderOrderCorrectionList() {
   const box = document.getElementById('order-correction-list');
   if (!box) return;
