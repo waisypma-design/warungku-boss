@@ -18,6 +18,33 @@
     overflow-x: hidden !important;
   }
 
+  /* Pastikan elemen hidden benar-benar tersembunyi dan tidak bertumpuk */
+  .hidden,
+  .login-overlay.hidden,
+  .tab-content.hidden {
+    display: none !important;
+  }
+
+  /* Pastikan semua modal popup selalu tampil rapi di atas layar */
+  #modal-add-product:not(.hidden),
+  #modal-camera-scanner:not(.hidden),
+  #modal-add-customer:not(.hidden),
+  #modal-pay-credit:not(.hidden),
+  #modal-view-ktp:not(.hidden),
+  #modal-receipt-preview:not(.hidden),
+  #modal-tutorial-guide:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 10050 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    overflow-y: auto !important;
+    padding: 16px 12px !important;
+    background: rgba(15, 23, 42, 0.85) !important;
+    backdrop-filter: blur(6px) !important;
+  }
+
   @media (max-width: 900px) {
     aside, .sidebar, .sidebar-panel, #app-sidebar, #sidebar {
       position: fixed !important;
@@ -126,8 +153,8 @@
 
       <div id="first-time-login-hint" style="margin-top:14px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);font-size:11.5px;text-align:left;">
         <b>💡 Akun Bawaan Instalasi Baru:</b><br>
-        • Admin / Owner: User <code>admin</code> | Pass <code>123</code><br>
-        • Kasir / Sales: User <code>sales</code> | Pass <code>123</code>
+- Admin / Owner: User <code>admin</code> | Pass <code>123</code><br>
+- Kasir / Sales: User <code>sales</code> | Pass <code>123</code>
       </div>
 
       <button type="button" onclick="backToOnboardingGuide()" class="btn-action btn-slate" style="width:100%;margin-top:10px;font-size:12px;">
@@ -610,8 +637,8 @@
   </div>
 
   <!-- MODAL: TAMBAH / EDIT PRODUK STOK -->
-  <div id="modal-add-product" class="login-overlay hidden" style="z-index:999;">
-    <div class="login-card" style="max-width:440px;width:100%;text-align:left;max-height:92vh;overflow-y:auto;">
+  <div id="modal-add-product" class="login-overlay hidden" style="z-index:10050;">
+    <div class="login-card" style="max-width:440px;width:100%;text-align:left;max-height:90vh;overflow-y:auto;margin:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3 id="modal-product-title" style="margin:0;font-size:16px;font-weight:800;">Tambah Produk Baru</h3>
         <button type="button" onclick="closeAddProductModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
@@ -687,8 +714,8 @@
   </div>
 
   <!-- MODAL: CAMERA SCANNER 2-IN-1 (BARCODE & FOTO) -->
-  <div id="modal-camera-scanner" class="login-overlay hidden" style="z-index:999;">
-    <div class="login-card" style="max-width:420px;width:100%;text-align:left;">
+  <div id="modal-camera-scanner" class="login-overlay hidden" style="z-index:10050;">
+    <div class="login-card" style="max-width:420px;width:100%;text-align:left;margin:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <h3 id="scanner-modal-title" style="margin:0;font-size:15px;font-weight:800;">📷 Scan Barcode / Foto</h3>
         <button type="button" onclick="closeScannerModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
@@ -731,8 +758,8 @@
   </div>
 
   <!-- MODAL: TAMBAH PELANGGAN -->
-  <div id="modal-add-customer" class="login-overlay hidden" style="z-index:999;">
-    <div class="login-card" style="max-width:400px;width:100%;text-align:left;">
+  <div id="modal-add-customer" class="login-overlay hidden" style="z-index:10050;">
+    <div class="login-card" style="max-width:400px;width:100%;text-align:left;margin:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3 style="margin:0;font-size:15px;font-weight:800;">+ Tambah Pelanggan Baru</h3>
         <button type="button" onclick="closeAddCustomerModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
@@ -755,8 +782,8 @@
   </div>
 
   <!-- MODAL: BAYAR KREDIT -->
-  <div id="modal-pay-credit" class="login-overlay hidden" style="z-index:999;">
-    <div class="login-card" style="max-width:380px;width:100%;text-align:left;">
+  <div id="modal-pay-credit" class="login-overlay hidden" style="z-index:10050;">
+    <div class="login-card" style="max-width:380px;width:100%;text-align:left;margin:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3 style="margin:0;font-size:15px;font-weight:800;">💳 Pembayaran / Cicilan Kredit</h3>
         <button type="button" onclick="closePayCreditModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
@@ -771,8 +798,8 @@
   </div>
 
   <!-- MODAL: LIHAT KTP -->
-  <div id="modal-view-ktp" class="login-overlay hidden" style="z-index:999;">
-    <div class="login-card" style="max-width:400px;width:100%;text-align:left;">
+  <div id="modal-view-ktp" class="login-overlay hidden" style="z-index:10050;">
+    <div class="login-card" style="max-width:400px;width:100%;text-align:left;margin:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <h3 id="view-ktp-title" style="margin:0;font-size:15px;font-weight:800;">🪪 Foto KTP</h3>
         <button type="button" onclick="document.getElementById('modal-view-ktp').classList.add('hidden')" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
@@ -783,8 +810,8 @@
   </div>
 
   <!-- MODAL: STRUK BELANJA -->
-  <div id="modal-receipt-preview" class="login-overlay hidden" style="z-index:999;">
-    <div class="login-card" style="max-width:340px;width:100%;text-align:left;font-family:monospace;font-size:12px;">
+  <div id="modal-receipt-preview" class="login-overlay hidden" style="z-index:10050;">
+    <div class="login-card" style="max-width:340px;width:100%;text-align:left;font-family:monospace;font-size:12px;margin:auto;">
       <div style="text-align:center;font-weight:800;font-size:15px;" id="rec-store-name">WARUNGKU BOSS</div>
       <hr>
       <div id="rec-meta"></div>
@@ -800,8 +827,8 @@
   </div>
 
   <!-- MODAL: TUTORIAL INTERAKTIF DI DALAM APP -->
-  <div id="modal-tutorial-guide" class="login-overlay hidden" style="z-index:999;">
-    <div class="login-card" style="max-width:440px;width:100%;text-align:left;">
+  <div id="modal-tutorial-guide" class="login-overlay hidden" style="z-index:10050;">
+    <div class="login-card" style="max-width:440px;width:100%;text-align:left;margin:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <span id="tutorial-step-badge" class="neon-badge" style="padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;">Langkah 1 dari 5</span>
         <button type="button" onclick="closeTutorialModal()" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
@@ -815,6 +842,22 @@
     </div>
   </div>
 
+  <script>
+    // Pastikan modal Tambah Produk hanya aktif di tab Data Stok & Diskon dan tertutup otomatis saat pindah menu
+    document.addEventListener('DOMContentLoaded', () => {
+      const productModal = document.getElementById('modal-add-product');
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      document.querySelectorAll('#app-sidebar nav button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (productModal) productModal.classList.add('hidden');
+          if (sidebar) sidebar.classList.remove('mobile-open', 'open', 'show', 'active');
+          if (backdrop) backdrop.classList.remove('active', 'show');
+        });
+      });
+    });
+  </script>
   <script src="app.js?v=10"></script>
 </body>
 </html>
