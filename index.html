@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="icon-512.png">
   <link rel="icon" type="image/png" href="icon-512.png">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <!-- LOGIN SCREEN -->
@@ -174,13 +174,10 @@
 
                   <!-- MODE 3: PELANGGAN BARU (NAMA, NO HP, FOTO KTP & OTOMATIS ALAMAT) -->
                   <div id="cust-box-new" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                      <button type="button" onclick="openDirectCameraFor('KTP_ORDER')" class="btn-action btn-amber" style="font-size:11px;padding:8px;">
-                        📸 Foto KTP (Kamera)
-                      </button>
-                      <label class="btn-action btn-slate" style="cursor:pointer;font-size:11px;padding:8px;text-align:center;">
-                        🖼️ Pilih File KTP
-                        <input type="file" accept="image/*" onchange="handleKtpUpload(event, 'ORDER')" style="display:none;">
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      <label class="btn-action btn-amber" style="flex:1;cursor:pointer;font-size:11px;padding:8px;">
+                        🪪 Foto / Scan KTP (Otomatis Alamat)
+                        <input type="file" accept="image/*" capture="environment" onchange="handleKtpUpload(event, 'ORDER')" style="display:none;">
                       </label>
                     </div>
                     <div id="order-ktp-preview-wrap" class="hidden" style="position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);background:#000;">
@@ -682,15 +679,10 @@
         <button onclick="closeAddCustomerModal()" style="background:none;border:none;color:var(--text-main);font-size:16px;cursor:pointer;">✕</button>
       </div>
       <form onsubmit="saveManualCustomer(event)" style="display:flex;flex-direction:column;gap:10px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" onclick="openDirectCameraFor('KTP_MODAL')" class="btn-action btn-amber" style="font-size:12px;padding:9px;">
-            📸 Foto KTP (Kamera)
-          </button>
-          <label class="btn-action btn-slate" style="cursor:pointer;font-size:12px;padding:9px;text-align:center;">
-            🖼️ Pilih File KTP
-            <input type="file" accept="image/*" onchange="handleKtpUpload(event, 'MODAL')" style="display:none;">
-          </label>
-        </div>
+        <label class="btn-action btn-amber" style="cursor:pointer;font-size:12px;padding:9px;">
+          🪪 Foto / Upload KTP (Otomatis Isi Alamat)
+          <input type="file" accept="image/*" capture="environment" onchange="handleKtpUpload(event, 'MODAL')" style="display:none;">
+        </label>
         <div id="modal-ktp-preview-wrap" class="hidden" style="border-radius:10px;overflow:hidden;border:1px solid var(--border-color);background:#000;">
           <img id="modal-ktp-preview-img" style="width:100%;max-height:130px;object-fit:cover;display:block;">
           <div id="modal-ktp-ocr-status" style="font-size:11px;padding:5px 8px;background:rgba(0,0,0,0.75);color:#fde047;font-weight:700;">✅ Foto KTP tersimpan</div>
@@ -752,30 +744,8 @@
     </div>
   </div>
 
-  <!-- MODAL KAMERA LIVE LANGSUNG (UNTUK FOTO PRODUK & FOTO KTP TANPA LEWAT FILE EXPLORER) -->
-  <div id="modal-direct-camera" class="modal-overlay-glass hidden" style="z-index:75;">
-    <div class="card-box" style="max-width:440px;width:100%;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="direct-camera-title" style="margin:0;font-size:14px;font-weight:800;">📸 Ambil Foto Langsung dari Kamera</h3>
-        <button type="button" onclick="closeDirectCameraModal()" style="background:none;border:none;color:var(--text-main);font-size:16px;cursor:pointer;">✕</button>
-      </div>
-      <div style="position:relative;width:100%;height:250px;background:#090d16;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-color);">
-        <video id="direct-camera-video" autoplay playsinline style="width:100%;height:100%;object-fit:cover;"></video>
-        <img id="direct-camera-preview" class="hidden" style="width:100%;height:100%;object-fit:cover;">
-      </div>
-      <div id="direct-camera-error" class="hidden" style="font-size:11px;color:#e11d48;font-weight:700;padding:6px 8px;border-radius:8px;background:rgba(225,29,72,0.12);">
-        Kamera tidak terdeteksi / izin kamera ditolak browser. Pastikan izin kamera aktif atau gunakan tombol "Dari File".
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button type="button" id="btn-direct-snap" onclick="snapDirectCameraPhoto()" class="btn-action btn-amber" style="padding:10px;">📸 Jepret Foto</button>
-        <button type="button" id="btn-direct-retake" onclick="retakeDirectCameraPhoto()" class="btn-action btn-slate hidden" style="padding:10px;">🔄 Foto Ulang</button>
-        <button type="button" id="btn-direct-use" onclick="useDirectCameraPhoto()" class="btn-action btn-emerald hidden" style="padding:10px;">✅ Pakai Foto Ini</button>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL KAMERA SCANNER + PENCOCOKAN FOTO STOK OTOMATIS -->
-  <div id="modal-camera-scanner" class="modal-overlay-glass hidden" style="z-index:60;">
+  <div id="modal-camera-scanner" class="modal-overlay-glass hidden">
     <div class="card-box" style="max-width:440px;width:100%;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 id="scanner-modal-title" style="margin:0;font-size:14px;font-weight:800;">📷 Scan Kamera Produk</h3>
@@ -787,10 +757,10 @@
         <div class="scanner-laser" style="position:absolute;left:10%;right:10%;height:2px;background:#f59e0b;box-shadow:0 0 12px #f59e0b;"></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button type="button" onclick="captureScannerFrame()" class="btn-action btn-amber">📸 Jepret Kamera</button>
-        <label class="btn-action btn-slate" style="cursor:pointer;text-align:center;">
-          🖼️ Pilih Dari File
-          <input type="file" accept="image/*" onchange="handleScannerFileUpload(event)" style="display:none;">
+        <button type="button" onclick="captureScannerFrame()" class="btn-action btn-amber">📸 Jepret Gambar</button>
+        <label class="btn-action btn-slate" style="cursor:pointer;">
+          🖼️ Pilih Foto
+          <input type="file" accept="image/*" capture="environment" onchange="handleScannerFileUpload(event)" style="display:none;">
         </label>
       </div>
 
@@ -810,4 +780,109 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input type="number" id="scanner-scan-qty" value="1" min="1" placeholder="Jumlah" class="form-input">
           <select id="scanner-scan-unit" class="form-input">
-            <option value="PCS">Pcs</option><option value="BOX">
+            <option value="PCS">Pcs</option><option value="BOX">Box</option><option value="KARTON">Karton (CTN)</option>
+          </select>
+        </div>
+        <button type="button" onclick="confirmScannerAction()" class="btn-action btn-emerald" style="padding:10px;">Gunakan Hasil Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT / KOREKSI PRODUK + SATUAN CTN/BOX/PCS + FOTO PRODUK -->
+  <div id="modal-add-product" class="modal-overlay-glass hidden" style="z-index:50;">
+    <div class="card-box" style="max-width:450px;width:100%;max-height:92vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="modal-product-title" style="margin:0;font-size:14px;font-weight:800;">Tambah / Edit Produk</h3>
+        <button onclick="closeAddProductModal()" style="background:none;border:none;color:var(--text-main);font-size:16px;cursor:pointer;">✕</button>
+      </div>
+      <form onsubmit="saveManualProduct(event)" style="display:flex;flex-direction:column;gap:8px;">
+        <input type="hidden" id="edit-product-id">
+
+        <!-- FOTO PRODUK + PREVIEW LANGSUNG -->
+        <div style="padding:10px;border-radius:12px;background:rgba(245,158,11,0.1);border:1px dashed #d97706;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:11px;font-weight:800;color:var(--neon-accent);">📷 Foto Produk (Muncul Otomatis di Stok & Scan Order):</span>
+            <label class="btn-action btn-amber" style="cursor:pointer;padding:5px 10px;font-size:11px;">
+              📸 Ambil / Pilih Foto
+              <input type="file" id="manual-product-photo-input" accept="image/*" capture="environment" onchange="handleProductPhotoUpload(event)" style="display:none;">
+            </label>
+          </div>
+          <div id="manual-product-photo-preview-wrap" class="hidden" style="display:flex;align-items:center;gap:10px;">
+            <img id="manual-product-photo-preview" src="" alt="Preview Foto Produk" style="width:76px;height:76px;border-radius:10px;object-fit:cover;border:2px solid #f59e0b;background:#fff;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <span style="font-size:11px;font-weight:700;color:#059669;">✅ Foto produk siap disimpan</span>
+              <button type="button" onclick="clearProductPhotoPreview()" class="btn-action btn-rose" style="padding:4px 8px;font-size:10px;width:fit-content;">Hapus Foto</button>
+            </div>
+          </div>
+        </div>
+
+        <input type="text" id="manual-sku" placeholder="Kode SKU" required class="form-input">
+        <input type="text" id="manual-name" placeholder="Nama Produk" required class="form-input">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label style="font-size:10px;font-weight:700;color:var(--text-muted);">Harga Beli / CTN (Rp)</label>
+            <input type="number" id="manual-buy-karton" placeholder="Harga Beli / Ktn" required class="form-input">
+          </div>
+          <div>
+            <label style="font-size:10px;font-weight:700;color:var(--text-muted);">Harga Jual / CTN (Rp)</label>
+            <input type="number" id="manual-sell-karton" placeholder="Harga Jual / Ktn" required class="form-input">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <select id="manual-disc-type" class="form-input"><option value="PERCENT">Diskon (%)</option><option value="NOMINAL">Diskon (Rp)</option></select>
+          <input type="number" id="manual-disc-value" value="0" min="0" placeholder="Nilai Diskon" class="form-input">
+        </div>
+
+        <!-- KETERANGAN SATUAN ISI BARANG: CTN, BOX, PCS -->
+        <div style="padding:10px;border-radius:12px;background:rgba(245,158,11,0.1);border:1px solid var(--border-color);display:flex;flex-direction:column;gap:6px;">
+          <label style="font-size:11px;font-weight:800;color:var(--neon-accent);">📦 Keterangan Satuan Isi Barang (CTN / BOX / PCS):</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div>
+              <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">CTN (Stok Karton)</label>
+              <input type="number" id="manual-stock-karton" value="10" min="0" oninput="updateUnitConversionPreview()" class="form-input">
+            </div>
+            <div>
+              <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">BOX (Isi Box/Ctn)</label>
+              <input type="number" id="manual-box-per-karton" value="4" min="1" oninput="updateUnitConversionPreview()" class="form-input">
+            </div>
+            <div>
+              <label style="font-size:10px;font-weight:800;display:block;margin-bottom:2px;">PCS (Isi Pcs/Box)</label>
+              <input type="number" id="manual-pcs-per-box" value="12" min="1" oninput="updateUnitConversionPreview()" class="form-input">
+            </div>
+          </div>
+          <div id="unit-conversion-summary" style="font-size:11px;font-weight:700;color:#92400e;">
+            1 CTN = 4 BOX • 1 BOX = 12 PCS • Total Stok: 480 PCS
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--text-muted);">📅 Tanggal Expired / Kadaluarsa Produk:</label>
+          <input type="date" id="manual-exp-date" class="form-input" style="margin-top:3px;">
+        </div>
+        <button type="submit" class="btn-action btn-emerald" style="padding:10px;">Simpan Produk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL STRUK PRINT -->
+  <div id="modal-receipt-preview" class="modal-overlay-glass hidden" style="z-index:50;">
+    <div class="card-box" style="max-width:320px;width:100%;">
+      <div id="receipt-print-area" style="font-family:monospace;font-size:11px;color:#000;background:#fff;padding:10px;border-radius:8px;">
+        <div style="text-align:center;font-weight:bold;" id="rec-store-name">WARUNGKU BOSS</div>
+        <hr>
+        <div id="rec-meta"></div>
+        <hr>
+        <div id="rec-items"></div>
+        <hr>
+        <div id="rec-totals"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        <button onclick="document.getElementById('modal-receipt-preview').classList.add('hidden')" class="btn-action btn-slate">Tutup</button>
+        <button onclick="window.print()" class="btn-action btn-amber">Print</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=9"></script>
+</body>
+</html>
