@@ -1,4 +1,4 @@
-const CACHE_NAME = 'warungku-boss-v9';
+const CACHE_NAME = 'warungku-boss-v15';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './app.js',
   './manifest.json',
   './icon-512.png'
+  './tutorial-guide.png'
 ];
 
 self.addEventListener('install', event => {
